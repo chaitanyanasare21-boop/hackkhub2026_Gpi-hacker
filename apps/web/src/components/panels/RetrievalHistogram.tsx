@@ -171,11 +171,22 @@ export function RetrievalHistogram({ data }: { data: EvalMetricsResponse }) {
               {modelIds.map((id) => {
                 const m = data.metrics[id];
                 return (
-                  <tr key={id} className={id === data.headline_model ? "bg-accent-predicted/10" : undefined}>
+                  <tr
+                    key={id}
+                    data-testid={`retrieval-row-${id}`}
+                    className={id === data.headline_model ? "bg-accent-predicted/10" : undefined}
+                  >
                     <td>
-                      <span className={id === data.headline_model ? "font-semibold text-ink-100" : "text-ink-200"}>
-                        {m.label}
-                      </span>
+                      <div className="flex items-center gap-1">
+                        <span className={id === data.headline_model ? "font-semibold text-ink-100" : "text-ink-200"}>
+                          {m.label}
+                        </span>
+                        {id === data.headline_model ? (
+                          <Chip kind="predicted">headline</Chip>
+                        ) : (
+                          <Chip kind="baseline">Baseline</Chip>
+                        )}
+                      </div>
                     </td>
                     <td className="text-right font-mono">{fmtCI(m.recall_at_1, "pct", 1)}</td>
                     <td className="text-right font-mono">{fmtCI(m.recall_at_5, "pct", 1)}</td>
