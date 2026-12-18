@@ -1,0 +1,20 @@
+# Optional Ingress: the web pod's nginx already proxies /api and /healthz to the api Service,
+# so a single backend rule is enough. Requires an ingress controller (e.g. ingress-nginx).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: virtualcell3d
+  namespace: virtualcell3d
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: virtualcell3d.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web
+                port:
+                  number: 80

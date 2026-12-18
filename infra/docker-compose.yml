@@ -1,0 +1,163 @@
+# VirtualCell3D — full local stack (T0.5 / T7.4).
+#
+#   docker compose -f infra/docker-compose.yml up --build
+#
+# Flow on first start:
+#   postgres / redis / minio become healthy
+#   minio-init creates the `vcell` bucket
+#   ml runs the deterministic fixture pipeline ONCE into the shared `artifacts` volume
+#      (skipped when manifest.json already exists; set VCELL_FORCE_PIPELINE=1 to rebuild)
+#   api starts after ml completed + postgres/redis healthy, serving /api/v1 from the volume
+#   web (nginx) serves the built bundle on :8080 and proxies /api + /healthz to api:8000
+#
+# URLs: http://localhost:8080 (web) · http://localhost:8000/api/v1/docs (API docs) ·
+#       http://localhost:9001 (MinIO console)
+
+name: virtualcell3d
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vcell}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vcell}
+      POSTGRES_DB: ${POSTGRES_DB:-vcell}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vcell} -d ${POSTGRES_DB:-vcell}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    volumes:
+      - miniodata:/data
+    ports:
+      - "9000:9000"   # S3 API
+      - "9001:9001"   # web console
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  minio-init:
+    image: minio/mc:latest
+    restart: "no"
+    depends_on:
+      minio:
+        condition: service_healthy
+    # `mc` auto-registers the `local` alias from MC_HOST_local: no shell needed in the image.
+    environment:
+      MC_HOST_local: http://${MINIO_ROOT_USER:-minioadmin}:${MINIO_ROOT_PASSWORD:-minioadmin}@minio:9000
+    entrypoint: ["/usr/bin/mc"]
+    command: ["mb", "--ignore-existing", "local/${VCELL_S3_BUCKET:-vcell}"]
+
+  ml:
+    build:
+      context: ..
+      dockerfile: infra/docker/ml.Dockerfile
+    image: virtualcell3d/ml:local
+    restart: "no"
+    environment:
+      VCELL_ARTIFACT_DIR: /artifacts
+      VCELL_RAW_DIR: /data/raw
+      VCELL_SEED: ${VCELL_SEED:-13}
+      VCELL_N_GENES: ${VCELL_N_GENES:-192}
+      VCELL_N_PERTURBATIONS: ${VCELL_N_PERTURBATIONS:-140}
+      VCELL_N_CELLS_PER_PERTURBATION: ${VCELL_N_CELLS_PER_PERTURBATION:-24}
+      VCELL_ENSEMBLE_SIZE: ${VCELL_ENSEMBLE_SIZE:-5}
+      VCELL_EPOCHS: ${VCELL_EPOCHS:-60}
+      VCELL_CODE_COMMIT: ${VCELL_CODE_COMMIT:-dev}
+      # Set to 1 to regenerate the fixture and all artifacts on the next `up`.
+      VCELL_FORCE_PIPELINE: ${VCELL_FORCE_PIPELINE:-0}
+      VCELL_SKIP_SIM: ${VCELL_SKIP_SIM:-0}
+    volumes:
+      - artifacts:/artifacts
+      - rawdata:/data/raw
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/docker/api.Dockerfile
+    image: virtualcell3d/api:local
+    restart: unless-stopped
+    environment:
+      VCELL_ARTIFACT_DIR: /artifacts
+      VCELL_ENV: production
+      VCELL_HOST: 0.0.0.0
+      VCELL_PORT: "8000"
+      VCELL_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-vcell}:${POSTGRES_PASSWORD:-vcell}@postgres:5432/${POSTGRES_DB:-vcell}
+      VCELL_REDIS_URL: redis://redis:6379/0
+      VCELL_S3_ENDPOINT: http://minio:9000
+      VCELL_S3_BUCKET: ${VCELL_S3_BUCKET:-vcell}
+      VCELL_S3_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      VCELL_S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-minioadmin}
+      VCELL_CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+      VCELL_DEV_AUTH: "true"
+      VCELL_CODE_COMMIT: ${VCELL_CODE_COMMIT:-dev}
+    volumes:
+      # Read-only: the API serves precomputed artifacts and never mutates them.
+      - artifacts:/artifacts:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+      ml:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).status == 200 else 1)"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        # Same-origin API calls; nginx proxies /api to http://api:8000.
+        VITE_API_BASE_URL: ""
+    image: virtualcell3d/web:local
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:
+  miniodata:
+  artifacts:
+  rawdata:

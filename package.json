@@ -1,0 +1,16 @@
+{
+  "name": "virtualcell3d",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @vcell/web dev",
+    "build:web": "pnpm --filter @vcell/web build",
+    "test:web": "pnpm --filter @vcell/web test",
+    "test:e2e": "pnpm --filter @vcell/web test:e2e",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

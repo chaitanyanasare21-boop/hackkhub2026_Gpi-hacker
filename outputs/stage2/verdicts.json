@@ -1,0 +1,82 @@
+{
+  "K562": {
+    "checks": {
+      "alc_auc_strictly_beats_random": true,
+      "alc_auc_beats_random_ci95": true,
+      "alc_auc_strictly_beats_linear": true,
+      "beats_random_rounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "uncertainty_tracks_error_positive": true,
+      "uncertainty_tracks_error_ci95": true
+    },
+    "stage2_pass": true,
+    "uncertainty_pass": true,
+    "adaptive_alc": 0.39194954950833555,
+    "random_alc": 0.3783976396697107,
+    "linear_alc": 0.3799701538976095,
+    "adaptive_minus_random": 0.013551909838624754,
+    "adaptive_minus_random_ci": [
+      0.0031652267569617365,
+      0.024545358934438016
+    ],
+    "adaptive_minus_linear": 0.01197939561072602,
+    "adaptive_minus_linear_ci": [
+      0.004871114180706422,
+      0.019528504525719626
+    ],
+    "pass": true
+  },
+  "RPE1": {
+    "checks": {
+      "alc_auc_strictly_beats_random": true,
+      "alc_auc_beats_random_ci95": true,
+      "alc_auc_strictly_beats_linear": true,
+      "beats_random_rounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "uncertainty_tracks_error_positive": true,
+      "uncertainty_tracks_error_ci95": true
+    },
+    "stage2_pass": true,
+    "uncertainty_pass": true,
+    "adaptive_alc": 0.3676533551420624,
+    "random_alc": 0.35124300724774143,
+    "linear_alc": 0.36124905574173405,
+    "adaptive_minus_random": 0.016410347894320953,
+    "adaptive_minus_random_ci": [
+      0.010114948072207206,
+      0.022967051059708282
+    ],
+    "adaptive_minus_linear": 0.006404299400328273,
+    "adaptive_minus_linear_ci": [
+      0.0028162011054348826,
+      0.010852820104881044
+    ],
+    "pass": true
+  },
+  "overall": {
+    "blind_seed": 2026,
+    "n_seeds": 6,
+    "stage2_pass_both_lines": true,
+    "uncertainty_pass_both_lines": true,
+    "pass_both_lines": true,
+    "note": "Oracle is a deterministic synthetic Perturb-seq screen per (cell_line, blind_seed); not real K562/RPE1 measurements."
+  }
+}

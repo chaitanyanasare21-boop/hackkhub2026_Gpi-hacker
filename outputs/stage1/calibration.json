@@ -1,0 +1,24 @@
+{
+  "calibration": {
+    "scale": 6.7607100936671465,
+    "z_value": 1.6448536269514722,
+    "level": 0.9,
+    "raw_coverage_calib": 0.20572916666666666,
+    "calibrated_coverage_calib": 0.9016927083333333,
+    "n_pairs": 1536,
+    "quantile_residual": 11.120378518335833,
+    "method": "conformal-multiplicative"
+  },
+  "calibration_status": "conformal x6.761 @ 90% (calib coverage 0.902)",
+  "headline_heldout_coverage_90_raw": {
+    "mean": 0.20086050724637675,
+    "ci_low": 0.18455615942028986,
+    "ci_high": 0.2173969655797101
+  },
+  "headline_heldout_coverage_90_calibrated": {
+    "mean": 0.8976449275362318,
+    "ci_low": 0.8858695652173914,
+    "ci_high": 0.9105581974637682
+  },
+  "note": "Conformal multiplicative scale fitted on split == calib only (pairs = calib perturbations x genes). Raw/calibrated coverage on the calib split and the held-out test coverage are both reported."
+}

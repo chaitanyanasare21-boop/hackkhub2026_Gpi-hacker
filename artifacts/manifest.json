@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "datasets": {
+    "fixture-crispr-pilot": {
+      "dataset_dir": "datasets/fixture-crispr-pilot",
+      "dataset_version": "fixture-crispr-pilot@v1-b8f3aca5ed56",
+      "dataset_json": "datasets/fixture-crispr-pilot/dataset.json",
+      "created_at": "2026-12-18T17:02:41+00:00",
+      "is_fixture": true,
+      "layout_etag": "vcell-layout-ed951a35190edfa3",
+      "layout_version": "fr-v1"
+    }
+  },
+  "models": {
+    "ensemble-v1": {
+      "model_id": "ensemble-v1",
+      "dir": "models/ensemble-v1",
+      "dataset_id": "fixture-crispr-pilot",
+      "dataset_version": "fixture-crispr-pilot@v1-b8f3aca5ed56",
+      "checkpoint_hash": "sha256:1fafc6db4939edbee11a7be4b2b3b6b3143076365bcb06b85af6947dd1bf8d49",
+      "calibration_status": "conformal x6.761 @ 90% (calib coverage 0.902)",
+      "calibration": {
+        "scale": 6.7607100936671465,
+        "z_value": 1.6448536269514722,
+        "level": 0.9,
+        "raw_coverage_calib": 0.20572916666666666,
+        "calibrated_coverage_calib": 0.9016927083333333,
+        "n_pairs": 1536,
+        "quantile_residual": 11.120378518335833,
+        "method": "conformal-multiplicative"
+      },
+      "seed": 13,
+      "code_commit": "dev",
+      "baselines": [
+        "baseline_mean",
+        "baseline_ridge",
+        "baseline_knn"
+      ],
+      "mlflow_run_id": null
+    }
+  },
+  "al_simulation": {
+    "path": "al/simulation.json",
+    "dataset_id": "fixture-crispr-pilot",
+    "dataset_version": "fixture-crispr-pilot@v1-b8f3aca5ed56",
+    "n_seeds": 50,
+    "budget": 30,
+    "batch_size": 6
+  },
+  "generated_at": "2026-12-18T17:03:34+00:00"
+}

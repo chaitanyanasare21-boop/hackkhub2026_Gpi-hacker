@@ -1,0 +1,46 @@
+# One-shot deterministic pipeline Job: fixture -> preprocess -> layout -> train/eval -> AL sim.
+# The entrypoint skips the pipeline when /artifacts/manifest.json already exists on the PVC
+# (set VCELL_FORCE_PIPELINE=1 in vcell-config to rebuild). The API Deployment mounts the same
+# PVC read-only, so the Job must complete before the API has artifacts to serve.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: vcell-ml-pipeline
+  namespace: virtualcell3d
+  labels:
+    app: vcell-ml
+spec:
+  backoffLimit: 1
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app: vcell-ml
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: ml
+          image: virtualcell3d/ml:local
+          envFrom:
+            - configMapRef:
+                name: vcell-config
+            - secretRef:
+                name: vcell-secrets
+          volumeMounts:
+            - name: artifacts
+              mountPath: /artifacts
+            - name: raw-data
+              mountPath: /data/raw
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 4Gi
+      volumes:
+        - name: artifacts
+          persistentVolumeClaim:
+            claimName: artifacts
+        - name: raw-data
+          emptyDir: {}

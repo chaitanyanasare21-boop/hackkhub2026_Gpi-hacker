@@ -1,0 +1,11 @@
+# Shared artifact volume: written once by the vcell-ml-pipeline Job, mounted read-only by the API.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: artifacts
+  namespace: virtualcell3d
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 2Gi

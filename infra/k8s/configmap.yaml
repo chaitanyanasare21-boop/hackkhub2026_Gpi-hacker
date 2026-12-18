@@ -1,0 +1,27 @@
+# Non-secret configuration shared by the API and the ML pipeline Job.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vcell-config
+  namespace: virtualcell3d
+data:
+  VCELL_ENV: "production"
+  VCELL_ARTIFACT_DIR: "/artifacts"
+  VCELL_RAW_DIR: "/data/raw"
+  VCELL_HOST: "0.0.0.0"
+  VCELL_PORT: "8000"
+  VCELL_CODE_COMMIT: "k8s"
+  VCELL_DEV_AUTH: "true"
+  VCELL_CORS_ORIGINS: "http://localhost:8080"
+  VCELL_REDIS_URL: "redis://redis:6379/0"
+  VCELL_S3_ENDPOINT: "http://minio:9000"
+  VCELL_S3_BUCKET: "vcell"
+  # Deterministic pipeline inputs (fixture dataset).
+  VCELL_SEED: "13"
+  VCELL_N_GENES: "192"
+  VCELL_N_PERTURBATIONS: "140"
+  VCELL_N_CELLS_PER_PERTURBATION: "24"
+  VCELL_ENSEMBLE_SIZE: "5"
+  VCELL_EPOCHS: "60"
+  VCELL_FORCE_PIPELINE: "0"
+  VCELL_SKIP_SIM: "0"

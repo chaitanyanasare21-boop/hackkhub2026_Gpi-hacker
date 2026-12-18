@@ -1,0 +1,24 @@
+# Keep Docker build contexts small and deterministic.
+.git
+.github
+.venv
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.ruff_cache
+.mypy_cache
+node_modules
+**/node_modules
+**/dist
+**/.vite
+coverage
+playwright-report
+test-results
+artifacts
+data/raw
+*.db
+*.sqlite3
+*.h5ad
+.env
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: virtualcell3d
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - secret.yaml
+  - artifacts-pvc.yaml
+  - postgres.yaml
+  - redis.yaml
+  - minio.yaml
+  - ml-job.yaml
+  - api.yaml
+  - web.yaml
+  - ingress.yaml
+images:
+  # Point these at your registry (kustomize edit set image virtualcell3d/api=ghcr.io/org/vcell-api:tag).
+  - name: virtualcell3d/ml
+    newTag: local
+  - name: virtualcell3d/api
+    newTag: local
+  - name: virtualcell3d/web
+    newTag: local

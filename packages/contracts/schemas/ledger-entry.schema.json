@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://virtualcell3d.local/schemas/ledger-entry.schema.json",
+  "title": "LedgerEntry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["seq", "run_id", "timestamp", "round_index", "policy", "seed", "event", "gene_id", "symbol", "observed_effect_norm", "actor"],
+  "properties": {
+    "seq": { "type": "integer", "minimum": 1 },
+    "run_id": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "round_index": { "type": "integer", "minimum": 0 },
+    "policy": { "type": "string" },
+    "seed": { "type": "integer" },
+    "event": { "enum": ["proposed", "observed"] },
+    "gene_id": { "type": "integer", "minimum": 0 },
+    "symbol": { "type": "string" },
+    "observed_effect_norm": { "type": ["number", "null"] },
+    "actor": { "type": "string" }
+  }
+}

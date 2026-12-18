@@ -1,0 +1,2152 @@
+{
+  "headline_model": "ensemble-v1",
+  "beats_baselines": true,
+  "beat_mean": true,
+  "beat_ridge": true,
+  "failing_baselines": [],
+  "failing_note": "",
+  "metrics": {
+    "ensemble-v1": {
+      "model_id": "ensemble-v1",
+      "label": "Deep ensemble (headline)",
+      "available": true,
+      "n_heldout": 23,
+      "pearson_top100": {
+        "mean": 0.6826675111296341,
+        "ci_low": 0.6546921685871359,
+        "ci_high": 0.7106011601585958
+      },
+      "pearson_top500": {
+        "mean": 0.6138191265957876,
+        "ci_low": 0.5854581245921269,
+        "ci_high": 0.6399205682999957
+      },
+      "recall_at_1": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "recall_at_5": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "chance_recall_at_1": 0.043478260869565216,
+      "chance_recall_at_5": 0.21739130434782608,
+      "direction_concordance": {
+        "mean": 0.7495652173913044,
+        "ci_low": 0.7291304347826086,
+        "ci_high": 0.7695652173913043
+      },
+      "target_check": {
+        "mean": 0.7846760608783273,
+        "ci_low": 0.5754966554726518,
+        "ci_high": 0.9938554662840028
+      },
+      "target_reduction_pred_mean": -1.6346872290043486,
+      "target_reduction_obs_mean": -1.6347598387227062,
+      "coverage_90_raw": {
+        "mean": 0.20086050724637675,
+        "ci_low": 0.18455615942028986,
+        "ci_high": 0.2173969655797101
+      },
+      "coverage_90_calibrated": {
+        "mean": 0.8976449275362318,
+        "ci_low": 0.8858695652173914,
+        "ci_high": 0.9105581974637682
+      },
+      "by_effect_quartile": {
+        "Q1": {
+          "n": 6,
+          "pearson_top100": {
+            "mean": 0.6535117921791036,
+            "ci_low": 0.6077996611010724,
+            "ci_high": 0.6937904212439397
+          },
+          "direction_concordance": {
+            "mean": 0.765,
+            "ci_low": 0.7283333333333334,
+            "ci_high": 0.7966666666666667
+          }
+        },
+        "Q2": {
+          "n": 6,
+          "pearson_top100": {
+            "mean": 0.6491280040415447,
+            "ci_low": 0.6098058793307802,
+            "ci_high": 0.6876151132377281
+          },
+          "direction_concordance": {
+            "mean": 0.7149999999999999,
+            "ci_low": 0.6983333333333334,
+            "ci_high": 0.7283333333333334
+          }
+        },
+        "Q3": {
+          "n": 6,
+          "pearson_top100": {
+            "mean": 0.6896618788615059,
+            "ci_low": 0.6458362256685488,
+            "ci_high": 0.7236823886683968
+          },
+          "direction_concordance": {
+            "mean": 0.7416666666666667,
+            "ci_low": 0.6982916666666666,
+            "ci_high": 0.7816666666666666
+          }
+        },
+        "Q4": {
+          "n": 5,
+          "pearson_top100": {
+            "mean": 0.7495085410977319,
+            "ci_low": 0.6900200234416148,
+            "ci_high": 0.7917301938352564
+          },
+          "direction_concordance": {
+            "mean": 0.782,
+            "ci_low": 0.72395,
+            "ci_high": 0.8220000000000001
+          }
+        }
+      },
+      "per_perturbation": [
+        {
+          "perturbation_id": "PERT_GENE002",
+          "target_symbol": "GENE002",
+          "effect_norm": 4.398027902567764,
+          "pearson_top100": 0.7610588659038996,
+          "pearson_top500": 0.6933453182635585,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.82,
+          "target_pred": -2.0309807998341762,
+          "target_obs": -2.116646238117305,
+          "coverage_90": 0.8958333333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE006",
+          "target_symbol": "GENE006",
+          "effect_norm": 3.8705387766850428,
+          "pearson_top100": 0.5944814207894558,
+          "pearson_top500": 0.523650689765351,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.73,
+          "target_pred": -1.3233302086590246,
+          "target_obs": -1.2131290721418277,
+          "coverage_90": 0.8645833333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE017",
+          "target_symbol": "GENE017",
+          "effect_norm": 4.306070823115876,
+          "pearson_top100": 0.642660795133425,
+          "pearson_top500": 0.5850351124921441,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.67,
+          "target_pred": -1.708472120670206,
+          "target_obs": -1.9020236308088692,
+          "coverage_90": 0.859375
+        },
+        {
+          "perturbation_id": "PERT_GENE019",
+          "target_symbol": "GENE019",
+          "effect_norm": 3.3778045864446407,
+          "pearson_top100": 0.5690513802951961,
+          "pearson_top500": 0.5142682710942511,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.75,
+          "target_pred": -1.0011821508070988,
+          "target_obs": -1.084947125084767,
+          "coverage_90": 0.8958333333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE025",
+          "target_symbol": "GENE025",
+          "effect_norm": 3.6099967455175355,
+          "pearson_top100": 0.7105219347297009,
+          "pearson_top500": 0.6263523820121562,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.73,
+          "target_pred": -1.6782694589349603,
+          "target_obs": -1.6427752409219072,
+          "coverage_90": 0.9010416666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE029",
+          "target_symbol": "GENE029",
+          "effect_norm": 3.9128690950317777,
+          "pearson_top100": 0.6777491855303859,
+          "pearson_top500": 0.6080876186269166,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.79,
+          "target_pred": -1.7039684074612402,
+          "target_obs": -1.824004888231245,
+          "coverage_90": 0.8697916666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE038",
+          "target_symbol": "GENE038",
+          "effect_norm": 3.9366925405198194,
+          "pearson_top100": 0.7151553458984629,
+          "pearson_top500": 0.647104099017996,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.81,
+          "target_pred": -1.3223761990366372,
+          "target_obs": -1.568443917978163,
+          "coverage_90": 0.890625
+        },
+        {
+          "perturbation_id": "PERT_GENE041",
+          "target_symbol": "GENE041",
+          "effect_norm": 3.9132932197378394,
+          "pearson_top100": 0.7440149854167694,
+          "pearson_top500": 0.6860001249306992,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.75,
+          "target_pred": -1.984910494514056,
+          "target_obs": -2.115536717146486,
+          "coverage_90": 0.90625
+        },
+        {
+          "perturbation_id": "PERT_GENE046",
+          "target_symbol": "GENE046",
+          "effect_norm": 3.8986227971306757,
+          "pearson_top100": 0.627377192735907,
+          "pearson_top500": 0.5611395446998508,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.73,
+          "target_pred": -1.3541783388172397,
+          "target_obs": -1.3429887808959906,
+          "coverage_90": 0.875
+        },
+        {
+          "perturbation_id": "PERT_GENE071",
+          "target_symbol": "GENE071",
+          "effect_norm": 3.8199407093778444,
+          "pearson_top100": 0.6512156546841713,
+          "pearson_top500": 0.5746598886142502,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.7,
+          "target_pred": -1.7536848961947573,
+          "target_obs": -1.4399626526627016,
+          "coverage_90": 0.8645833333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE075",
+          "target_symbol": "GENE075",
+          "effect_norm": 3.4747790517171944,
+          "pearson_top100": 0.7031108149397781,
+          "pearson_top500": 0.6471892561101569,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.82,
+          "target_pred": -2.1931641020160155,
+          "target_obs": -1.4521510223657894,
+          "coverage_90": 0.9322916666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE078",
+          "target_symbol": "GENE078",
+          "effect_norm": 3.288538375921889,
+          "pearson_top100": 0.5968195013400588,
+          "pearson_top500": 0.515292516796545,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.77,
+          "target_pred": -0.9872822671640552,
+          "target_obs": -0.7246641344039985,
+          "coverage_90": 0.9479166666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE091",
+          "target_symbol": "GENE091",
+          "effect_norm": 4.138081628165506,
+          "pearson_top100": 0.7450269928151437,
+          "pearson_top500": 0.6800771512037019,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.78,
+          "target_pred": -1.621804860545297,
+          "target_obs": -1.8244742180477729,
+          "coverage_90": 0.9010416666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE100",
+          "target_symbol": "GENE100",
+          "effect_norm": 3.949312240432278,
+          "pearson_top100": 0.7360008102276866,
+          "pearson_top500": 0.6860080492955278,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.72,
+          "target_pred": -2.127264955728657,
+          "target_obs": -2.2854691928280926,
+          "coverage_90": 0.9166666666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE109",
+          "target_symbol": "GENE109",
+          "effect_norm": 3.9016205991363364,
+          "pearson_top100": 0.6669073948230064,
+          "pearson_top500": 0.5686046763284589,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.74,
+          "target_pred": -1.4628270314428498,
+          "target_obs": -1.6763523334563553,
+          "coverage_90": 0.8697916666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE118",
+          "target_symbol": "GENE118",
+          "effect_norm": 3.3113866683088364,
+          "pearson_top100": 0.6784684386992023,
+          "pearson_top500": 0.5814649984130325,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.73,
+          "target_pred": -1.101474484484678,
+          "target_obs": -1.0338129674410923,
+          "coverage_90": 0.96875
+        },
+        {
+          "perturbation_id": "PERT_GENE132",
+          "target_symbol": "GENE132",
+          "effect_norm": 4.6885020498955825,
+          "pearson_top100": 0.8071440770324015,
+          "pearson_top500": 0.7507378492662343,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.83,
+          "target_pred": -2.122377752074377,
+          "target_obs": -2.7106175364703238,
+          "coverage_90": 0.890625
+        },
+        {
+          "perturbation_id": "PERT_GENE157",
+          "target_symbol": "GENE157",
+          "effect_norm": 3.266319007507447,
+          "pearson_top100": 0.657528101667962,
+          "pearson_top500": 0.5702208051549257,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.7,
+          "target_pred": -1.3093992441949343,
+          "target_obs": -1.2130620566549326,
+          "coverage_90": 0.90625
+        },
+        {
+          "perturbation_id": "PERT_GENE174",
+          "target_symbol": "GENE174",
+          "effect_norm": 4.249935573936648,
+          "pearson_top100": 0.7916519746037899,
+          "pearson_top500": 0.725697825344682,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.81,
+          "target_pred": -1.8241892534801984,
+          "target_obs": -2.1168105635625247,
+          "coverage_90": 0.890625
+        },
+        {
+          "perturbation_id": "PERT_GENE178",
+          "target_symbol": "GENE178",
+          "effect_norm": 3.951382574707789,
+          "pearson_top100": 0.598143551272724,
+          "pearson_top500": 0.5576461595456109,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.64,
+          "target_pred": -1.7067485371597093,
+          "target_obs": -1.655279792621984,
+          "coverage_90": 0.8385416666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE179",
+          "target_symbol": "GENE179",
+          "effect_norm": 3.6351287897680797,
+          "pearson_top100": 0.7155320278171873,
+          "pearson_top500": 0.635854776301643,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.72,
+          "target_pred": -1.6880566138128041,
+          "target_obs": -1.8327116384006683,
+          "coverage_90": 0.9375
+        },
+        {
+          "perturbation_id": "PERT_GENE183",
+          "target_symbol": "GENE183",
+          "effect_norm": 3.562008045053984,
+          "pearson_top100": 0.5956397934928457,
+          "pearson_top500": 0.5296902029994679,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.68,
+          "target_pred": -1.6669913775104708,
+          "target_obs": -1.3511495983729631,
+          "coverage_90": 0.9114583333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE190",
+          "target_symbol": "GENE190",
+          "effect_norm": 3.4712748875971027,
+          "pearson_top100": 0.7160925161324242,
+          "pearson_top500": 0.6497125954259553,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.82,
+          "target_pred": -1.9248727125565686,
+          "target_obs": -1.4724629720064843,
+          "coverage_90": 0.9114583333333334
+        }
+      ],
+      "retrieval_histogram": [
+        {
+          "bin_start": 1,
+          "bin_end": 1,
+          "count": 23
+        }
+      ]
+    },
+    "baseline_mean": {
+      "model_id": "baseline_mean",
+      "label": "Perturbation-agnostic mean delta",
+      "available": true,
+      "n_heldout": 23,
+      "pearson_top100": {
+        "mean": 0.4798057143283358,
+        "ci_low": 0.4469929329025386,
+        "ci_high": 0.5130851936054857
+      },
+      "pearson_top500": {
+        "mean": 0.3851798068263689,
+        "ci_low": 0.35939914458338634,
+        "ci_high": 0.4067298515334759
+      },
+      "recall_at_1": {
+        "mean": 0.043478260869565216,
+        "ci_low": 0.0,
+        "ci_high": 0.13043478260869565
+      },
+      "recall_at_5": {
+        "mean": 0.21739130434782608,
+        "ci_low": 0.043478260869565216,
+        "ci_high": 0.391304347826087
+      },
+      "chance_recall_at_1": 0.043478260869565216,
+      "chance_recall_at_5": 0.21739130434782608,
+      "direction_concordance": {
+        "mean": 0.7256521739130434,
+        "ci_low": 0.7047717391304347,
+        "ci_high": 0.7447826086956522
+      },
+      "target_check": {
+        "mean": 0.06994589021644729,
+        "ci_low": -0.30127396930434003,
+        "ci_high": 0.44116574973723455
+      },
+      "target_reduction_pred_mean": 0.013044689294894019,
+      "target_reduction_obs_mean": -1.6347598387227062,
+      "coverage_90_raw": {
+        "mean": 0.9245923913043478,
+        "ci_low": 0.9153079710144927,
+        "ci_high": 0.9331974637681159
+      },
+      "coverage_90_calibrated": {
+        "mean": 0.9245923913043478,
+        "ci_low": 0.9159873188405797,
+        "ci_high": 0.933203125
+      },
+      "by_effect_quartile": {
+        "Q1": {
+          "n": 6,
+          "pearson_top100": {
+            "mean": 0.532340083485751,
+            "ci_low": 0.495442459064463,
+            "ci_high": 0.5693534129885279
+          },
+          "direction_concordance": {
+            "mean": 0.7383333333333333,
+            "ci_low": 0.7166666666666667,
+            "ci_high": 0.7583333333333334
+          }
+        },
+        "Q2": {
+          "n": 6,
+          "pearson_top100": {
+            "mean": 0.5015138714134649,
+            "ci_low": 0.4482088241000696,
+            "ci_high": 0.5586593792486876
+          },
+          "direction_concordance": {
+            "mean": 0.7216666666666667,
+            "ci_low": 0.685,
+            "ci_high": 0.7683333333333334
+          }
+        },
+        "Q3": {
+          "n": 6,
+          "pearson_top100": {
+            "mean": 0.4353342670824402,
+            "ci_low": 0.3710851302200376,
+            "ci_high": 0.49661331997988584
+          },
+          "direction_concordance": {
+            "mean": 0.715,
+            "ci_low": 0.6633333333333332,
+            "ci_high": 0.753375
+          }
+        },
+        "Q4": {
+          "n": 5,
+          "pearson_top100": {
+            "mean": 0.4440804195323569,
+            "ci_low": 0.3697844041661367,
+            "ci_high": 0.5026708935254288
+          },
+          "direction_concordance": {
+            "mean": 0.728,
+            "ci_low": 0.6859999999999999,
+            "ci_high": 0.768
+          }
+        }
+      },
+      "per_perturbation": [
+        {
+          "perturbation_id": "PERT_GENE002",
+          "target_symbol": "GENE002",
+          "effect_norm": 4.398027902567764,
+          "pearson_top100": 0.4826701621880383,
+          "pearson_top500": 0.3756353698714607,
+          "retrieval_rank": 14,
+          "direction_concordance": 0.71,
+          "target_pred": -0.10000450404233266,
+          "target_obs": -2.116646238117305,
+          "coverage_90": 0.9114583333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE006",
+          "target_symbol": "GENE006",
+          "effect_norm": 3.8705387766850428,
+          "pearson_top100": 0.47674501420269794,
+          "pearson_top500": 0.37281106866649977,
+          "retrieval_rank": 13,
+          "direction_concordance": 0.71,
+          "target_pred": 0.11649110827913815,
+          "target_obs": -1.2131290721418277,
+          "coverage_90": 0.921875
+        },
+        {
+          "perturbation_id": "PERT_GENE017",
+          "target_symbol": "GENE017",
+          "effect_norm": 4.306070823115876,
+          "pearson_top100": 0.32171475849893755,
+          "pearson_top500": 0.25993826172349893,
+          "retrieval_rank": 23,
+          "direction_concordance": 0.65,
+          "target_pred": 0.10972428906268124,
+          "target_obs": -1.9020236308088692,
+          "coverage_90": 0.8854166666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE019",
+          "target_symbol": "GENE019",
+          "effect_norm": 3.3778045864446407,
+          "pearson_top100": 0.46118235781871436,
+          "pearson_top500": 0.4088839807472396,
+          "retrieval_rank": 8,
+          "direction_concordance": 0.73,
+          "target_pred": -0.009789785957015025,
+          "target_obs": -1.084947125084767,
+          "coverage_90": 0.9166666666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE025",
+          "target_symbol": "GENE025",
+          "effect_norm": 3.6099967455175355,
+          "pearson_top100": 0.6102759136674957,
+          "pearson_top500": 0.46784898846387185,
+          "retrieval_rank": 5,
+          "direction_concordance": 0.7,
+          "target_pred": -0.2025976197417358,
+          "target_obs": -1.6427752409219072,
+          "coverage_90": 0.953125
+        },
+        {
+          "perturbation_id": "PERT_GENE029",
+          "target_symbol": "GENE029",
+          "effect_norm": 3.9128690950317777,
+          "pearson_top100": 0.3798942726234276,
+          "pearson_top500": 0.3089199858770954,
+          "retrieval_rank": 20,
+          "direction_concordance": 0.76,
+          "target_pred": 0.18458816924896926,
+          "target_obs": -1.824004888231245,
+          "coverage_90": 0.9166666666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE038",
+          "target_symbol": "GENE038",
+          "effect_norm": 3.9366925405198194,
+          "pearson_top100": 0.5649487385537455,
+          "pearson_top500": 0.47196143061962526,
+          "retrieval_rank": 2,
+          "direction_concordance": 0.77,
+          "target_pred": 0.036587039091287105,
+          "target_obs": -1.568443917978163,
+          "coverage_90": 0.90625
+        },
+        {
+          "perturbation_id": "PERT_GENE041",
+          "target_symbol": "GENE041",
+          "effect_norm": 3.9132932197378394,
+          "pearson_top100": 0.39942329137659915,
+          "pearson_top500": 0.32442573307670397,
+          "retrieval_rank": 18,
+          "direction_concordance": 0.74,
+          "target_pred": 0.11577467774569597,
+          "target_obs": -2.115536717146486,
+          "coverage_90": 0.9166666666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE046",
+          "target_symbol": "GENE046",
+          "effect_norm": 3.8986227971306757,
+          "pearson_top100": 0.4861553467517998,
+          "pearson_top500": 0.40620909250251913,
+          "retrieval_rank": 10,
+          "direction_concordance": 0.66,
+          "target_pred": -0.08536340472066031,
+          "target_obs": -1.3429887808959906,
+          "coverage_90": 0.8958333333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE071",
+          "target_symbol": "GENE071",
+          "effect_norm": 3.8199407093778444,
+          "pearson_top100": 0.586972599770893,
+          "pearson_top500": 0.4699781936904489,
+          "retrieval_rank": 4,
+          "direction_concordance": 0.83,
+          "target_pred": 0.043457595176957804,
+          "target_obs": -1.4399626526627016,
+          "coverage_90": 0.9375
+        },
+        {
+          "perturbation_id": "PERT_GENE075",
+          "target_symbol": "GENE075",
+          "effect_norm": 3.4747790517171944,
+          "pearson_top100": 0.592374724755217,
+          "pearson_top500": 0.48474371733314375,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.74,
+          "target_pred": 0.027971079495845617,
+          "target_obs": -1.4521510223657894,
+          "coverage_90": 0.9427083333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE078",
+          "target_symbol": "GENE078",
+          "effect_norm": 3.288538375921889,
+          "pearson_top100": 0.5916664922907239,
+          "pearson_top500": 0.4692493581794556,
+          "retrieval_rank": 3,
+          "direction_concordance": 0.75,
+          "target_pred": -0.0988719147217644,
+          "target_obs": -0.7246641344039985,
+          "coverage_90": 0.953125
+        },
+        {
+          "perturbation_id": "PERT_GENE091",
+          "target_symbol": "GENE091",
+          "effect_norm": 4.138081628165506,
+          "pearson_top100": 0.4006750242552557,
+          "pearson_top500": 0.3159502149854351,
+          "retrieval_rank": 19,
+          "direction_concordance": 0.72,
+          "target_pred": 0.1219029020736945,
+          "target_obs": -1.8244742180477729,
+          "coverage_90": 0.921875
+        },
+        {
+          "perturbation_id": "PERT_GENE100",
+          "target_symbol": "GENE100",
+          "effect_norm": 3.949312240432278,
+          "pearson_top100": 0.45334198496076616,
+          "pearson_top500": 0.3675954262281612,
+          "retrieval_rank": 15,
+          "direction_concordance": 0.73,
+          "target_pred": -0.16440728621133563,
+          "target_obs": -2.2854691928280926,
+          "coverage_90": 0.9427083333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE109",
+          "target_symbol": "GENE109",
+          "effect_norm": 3.9016205991363364,
+          "pearson_top100": 0.49398037244433973,
+          "pearson_top500": 0.3533270218542765,
+          "retrieval_rank": 16,
+          "direction_concordance": 0.7,
+          "target_pred": -0.18743070360757585,
+          "target_obs": -1.6763523334563553,
+          "coverage_90": 0.9114583333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE118",
+          "target_symbol": "GENE118",
+          "effect_norm": 3.3113866683088364,
+          "pearson_top100": 0.5172078560954274,
+          "pearson_top500": 0.4131314676617623,
+          "retrieval_rank": 9,
+          "direction_concordance": 0.69,
+          "target_pred": 0.09752789963782386,
+          "target_obs": -1.0338129674410923,
+          "coverage_90": 0.96875
+        },
+        {
+          "perturbation_id": "PERT_GENE132",
+          "target_symbol": "GENE132",
+          "effect_norm": 4.6885020498955825,
+          "pearson_top100": 0.48310272107861535,
+          "pearson_top500": 0.40088313604540726,
+          "retrieval_rank": 11,
+          "direction_concordance": 0.79,
+          "target_pred": 0.02380385253049121,
+          "target_obs": -2.7106175364703238,
+          "coverage_90": 0.9114583333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE157",
+          "target_symbol": "GENE157",
+          "effect_norm": 3.266319007507447,
+          "pearson_top100": 0.5293085286147265,
+          "pearson_top500": 0.4192517219082984,
+          "retrieval_rank": 7,
+          "direction_concordance": 0.74,
+          "target_pred": -0.06514153607377447,
+          "target_obs": -1.2130620566549326,
+          "coverage_90": 0.9427083333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE174",
+          "target_symbol": "GENE174",
+          "effect_norm": 4.249935573936648,
+          "pearson_top100": 0.5322394316409376,
+          "pearson_top500": 0.4185509851727613,
+          "retrieval_rank": 6,
+          "direction_concordance": 0.77,
+          "target_pred": -0.061995466132254054,
+          "target_obs": -2.1168105635625247,
+          "coverage_90": 0.921875
+        },
+        {
+          "perturbation_id": "PERT_GENE178",
+          "target_symbol": "GENE178",
+          "effect_norm": 3.951382574707789,
+          "pearson_top100": 0.3204169425357631,
+          "pearson_top500": 0.2998573866560161,
+          "retrieval_rank": 22,
+          "direction_concordance": 0.59,
+          "target_pred": 0.054706846237316066,
+          "target_obs": -1.655279792621984,
+          "coverage_90": 0.8802083333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE179",
+          "target_symbol": "GENE179",
+          "effect_norm": 3.6351287897680797,
+          "pearson_top100": 0.44800058796694625,
+          "pearson_top500": 0.3447489031645611,
+          "retrieval_rank": 17,
+          "direction_concordance": 0.74,
+          "target_pred": -0.002102827445912264,
+          "target_obs": -1.8327116384006683,
+          "coverage_90": 0.9375
+        },
+        {
+          "perturbation_id": "PERT_GENE183",
+          "target_symbol": "GENE183",
+          "effect_norm": 3.562008045053984,
+          "pearson_top100": 0.4009337661209568,
+          "pearson_top500": 0.3036680325623363,
+          "retrieval_rank": 21,
+          "direction_concordance": 0.69,
+          "target_pred": 0.20629893406352237,
+          "target_obs": -1.3511495983729631,
+          "coverage_90": 0.921875
+        },
+        {
+          "perturbation_id": "PERT_GENE190",
+          "target_symbol": "GENE190",
+          "effect_norm": 3.4712748875971027,
+          "pearson_top100": 0.5023005413396971,
+          "pearson_top500": 0.40156608001590494,
+          "retrieval_rank": 12,
+          "direction_concordance": 0.78,
+          "target_pred": 0.13889850979349974,
+          "target_obs": -1.4724629720064843,
+          "coverage_90": 0.9479166666666666
+        }
+      ],
+      "retrieval_histogram": [
+        {
+          "bin_start": 1,
+          "bin_end": 1,
+          "count": 1
+        },
+        {
+          "bin_start": 2,
+          "bin_end": 2,
+          "count": 1
+        },
+        {
+          "bin_start": 3,
+          "bin_end": 3,
+          "count": 1
+        },
+        {
+          "bin_start": 4,
+          "bin_end": 5,
+          "count": 2
+        },
+        {
+          "bin_start": 6,
+          "bin_end": 6,
+          "count": 1
+        },
+        {
+          "bin_start": 7,
+          "bin_end": 7,
+          "count": 1
+        },
+        {
+          "bin_start": 8,
+          "bin_end": 8,
+          "count": 1
+        },
+        {
+          "bin_start": 9,
+          "bin_end": 9,
+          "count": 1
+        },
+        {
+          "bin_start": 10,
+          "bin_end": 10,
+          "count": 1
+        },
+        {
+          "bin_start": 11,
+          "bin_end": 12,
+          "count": 1
+        },
+        {
+          "bin_start": 12,
+          "bin_end": 13,
+          "count": 2
+        },
+        {
+          "bin_start": 14,
+          "bin_end": 14,
+          "count": 1
+        },
+        {
+          "bin_start": 15,
+          "bin_end": 15,
+          "count": 1
+        },
+        {
+          "bin_start": 16,
+          "bin_end": 16,
+          "count": 1
+        },
+        {
+          "bin_start": 17,
+          "bin_end": 17,
+          "count": 1
+        },
+        {
+          "bin_start": 18,
+          "bin_end": 18,
+          "count": 1
+        },
+        {
+          "bin_start": 19,
+          "bin_end": 20,
+          "count": 2
+        },
+        {
+          "bin_start": 21,
+          "bin_end": 21,
+          "count": 1
+        },
+        {
+          "bin_start": 22,
+          "bin_end": 22,
+          "count": 1
+        },
+        {
+          "bin_start": 23,
+          "bin_end": 23,
+          "count": 1
+        }
+      ]
+    },
+    "baseline_ridge": {
+      "model_id": "baseline_ridge",
+      "label": "Ridge regression on gene-network embeddings",
+      "available": true,
+      "n_heldout": 23,
+      "pearson_top100": {
+        "mean": 0.4459296356640904,
+        "ci_low": 0.4142337324564569,
+        "ci_high": 0.47625637906899015
+      },
+      "pearson_top500": {
+        "mean": 0.35762755510117505,
+        "ci_low": 0.33369678710327755,
+        "ci_high": 0.38088215649029317
+      },
+      "recall_at_1": {
+        "mean": 0.043478260869565216,
+        "ci_low": 0.0,
+        "ci_high": 0.13043478260869565
+      },
+      "recall_at_5": {
+        "mean": 0.21739130434782608,
+        "ci_low": 0.043478260869565216,
+        "ci_high": 0.391304347826087
+      },
+      "chance_recall_at_1": 0.043478260869565216,
+      "chance_recall_at_5": 0.21739130434782608,
+      "direction_concordance": {
+        "mean": 0.7117391304347825,
+        "ci_low": 0.6943478260869564,
+        "ci_high": 0.7304347826086955
+      },
+      "target_check": {
+        "mean": -0.0012845473327951714,
+        "ci_low": -0.3908808273778924,
+        "ci_high": 0.3883117327123021
+      },
+      "target_reduction_pred_mean": 0.06777388233423048,
+      "target_reduction_obs_mean": -1.6347598387227062,
+      "coverage_90_raw": {
+        "mean": 0.9003623188405797,
+        "ci_low": 0.8897192028985508,
+        "ci_high": 0.9094202898550725
+      },
+      "coverage_90_calibrated": {
+        "mean": 0.9003623188405797,
+        "ci_low": 0.8910778985507245,
+        "ci_high": 0.9098788496376811
+      },
+      "by_effect_quartile": {
+        "Q1": {
+          "n": 6,
+          "pearson_top100": {
+            "mean": 0.48160786316921894,
+            "ci_low": 0.42882991676660775,
+            "ci_high": 0.5218154967810814
+          },
+          "direction_concordance": {
+            "mean": 0.7233333333333333,
+            "ci_low": 0.6983333333333333,
+            "ci_high": 0.75
+          }
+        },
+        "Q2": {
+          "n": 6,
+          "pearson_top100": {
+            "mean": 0.46209322520124435,
+            "ci_low": 0.3982648593889186,
+            "ci_high": 0.5135307678928667
+          },
+          "direction_concordance": {
+            "mean": 0.6883333333333335,
+            "ci_low": 0.6516666666666667,
+            "ci_high": 0.7266666666666666
+          }
+        },
+        "Q3": {
+          "n": 6,
+          "pearson_top100": {
+            "mean": 0.3902961869166702,
+            "ci_low": 0.3368429684180772,
+            "ci_high": 0.4387873466471901
+          },
+          "direction_concordance": {
+            "mean": 0.7133333333333333,
+            "ci_low": 0.6783333333333333,
+            "ci_high": 0.7450416666666667
+          }
+        },
+        "Q4": {
+          "n": 5,
+          "pearson_top100": {
+            "mean": 0.4504795937102558,
+            "ci_low": 0.3927871799636188,
+            "ci_high": 0.5090316481212003
+          },
+          "direction_concordance": {
+            "mean": 0.724,
+            "ci_low": 0.68595,
+            "ci_high": 0.762
+          }
+        }
+      },
+      "per_perturbation": [
+        {
+          "perturbation_id": "PERT_GENE002",
+          "target_symbol": "GENE002",
+          "effect_norm": 4.398027902567764,
+          "pearson_top100": 0.5174461802774802,
+          "pearson_top500": 0.42267524784756655,
+          "retrieval_rank": 6,
+          "direction_concordance": 0.71,
+          "target_pred": -0.07998507780899061,
+          "target_obs": -2.116646238117305,
+          "coverage_90": 0.890625
+        },
+        {
+          "perturbation_id": "PERT_GENE006",
+          "target_symbol": "GENE006",
+          "effect_norm": 3.8705387766850428,
+          "pearson_top100": 0.4618980329407706,
+          "pearson_top500": 0.3543282754101867,
+          "retrieval_rank": 13,
+          "direction_concordance": 0.7,
+          "target_pred": 0.18265955635129563,
+          "target_obs": -1.2131290721418277,
+          "coverage_90": 0.8854166666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE017",
+          "target_symbol": "GENE017",
+          "effect_norm": 4.306070823115876,
+          "pearson_top100": 0.3402939653237172,
+          "pearson_top500": 0.27395698272959,
+          "retrieval_rank": 21,
+          "direction_concordance": 0.66,
+          "target_pred": 0.14721502461295688,
+          "target_obs": -1.9020236308088692,
+          "coverage_90": 0.859375
+        },
+        {
+          "perturbation_id": "PERT_GENE019",
+          "target_symbol": "GENE019",
+          "effect_norm": 3.3778045864446407,
+          "pearson_top100": 0.3622698792507031,
+          "pearson_top500": 0.3098555934597847,
+          "retrieval_rank": 10,
+          "direction_concordance": 0.69,
+          "target_pred": -0.004572138915638464,
+          "target_obs": -1.084947125084767,
+          "coverage_90": 0.90625
+        },
+        {
+          "perturbation_id": "PERT_GENE025",
+          "target_symbol": "GENE025",
+          "effect_norm": 3.6099967455175355,
+          "pearson_top100": 0.5458830492861153,
+          "pearson_top500": 0.4253759053991976,
+          "retrieval_rank": 5,
+          "direction_concordance": 0.67,
+          "target_pred": -0.1737172130958981,
+          "target_obs": -1.6427752409219072,
+          "coverage_90": 0.9270833333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE029",
+          "target_symbol": "GENE029",
+          "effect_norm": 3.9128690950317777,
+          "pearson_top100": 0.35148953415240936,
+          "pearson_top500": 0.2812652473226547,
+          "retrieval_rank": 22,
+          "direction_concordance": 0.75,
+          "target_pred": 0.20220350394854425,
+          "target_obs": -1.824004888231245,
+          "coverage_90": 0.8958333333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE038",
+          "target_symbol": "GENE038",
+          "effect_norm": 3.9366925405198194,
+          "pearson_top100": 0.49321815554805176,
+          "pearson_top500": 0.4199896583323417,
+          "retrieval_rank": 6,
+          "direction_concordance": 0.77,
+          "target_pred": 0.12945893532116018,
+          "target_obs": -1.568443917978163,
+          "coverage_90": 0.8697916666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE041",
+          "target_symbol": "GENE041",
+          "effect_norm": 3.9132932197378394,
+          "pearson_top100": 0.3768378595027486,
+          "pearson_top500": 0.29610514312691216,
+          "retrieval_rank": 18,
+          "direction_concordance": 0.74,
+          "target_pred": 0.17972408205824186,
+          "target_obs": -2.115536717146486,
+          "coverage_90": 0.90625
+        },
+        {
+          "perturbation_id": "PERT_GENE046",
+          "target_symbol": "GENE046",
+          "effect_norm": 3.8986227971306757,
+          "pearson_top100": 0.5300549117847925,
+          "pearson_top500": 0.4473378406682886,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.7,
+          "target_pred": -0.047692911937123994,
+          "target_obs": -1.3429887808959906,
+          "coverage_90": 0.8854166666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE071",
+          "target_symbol": "GENE071",
+          "effect_norm": 3.8199407093778444,
+          "pearson_top100": 0.5038785154864202,
+          "pearson_top500": 0.39598924460627344,
+          "retrieval_rank": 7,
+          "direction_concordance": 0.77,
+          "target_pred": 0.1127009089145988,
+          "target_obs": -1.4399626526627016,
+          "coverage_90": 0.9322916666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE075",
+          "target_symbol": "GENE075",
+          "effect_norm": 3.4747790517171944,
+          "pearson_top100": 0.5396540409973015,
+          "pearson_top500": 0.43850291954349035,
+          "retrieval_rank": 2,
+          "direction_concordance": 0.74,
+          "target_pred": 0.047163037008322195,
+          "target_obs": -1.4521510223657894,
+          "coverage_90": 0.9270833333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE078",
+          "target_symbol": "GENE078",
+          "effect_norm": 3.288538375921889,
+          "pearson_top100": 0.5184330575126315,
+          "pearson_top500": 0.39656910253383854,
+          "retrieval_rank": 4,
+          "direction_concordance": 0.73,
+          "target_pred": -0.12126717809143389,
+          "target_obs": -0.7246641344039985,
+          "coverage_90": 0.9114583333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE091",
+          "target_symbol": "GENE091",
+          "effect_norm": 4.138081628165506,
+          "pearson_top100": 0.43948595110444344,
+          "pearson_top500": 0.3380439707123351,
+          "retrieval_rank": 11,
+          "direction_concordance": 0.7,
+          "target_pred": 0.16311068190768713,
+          "target_obs": -1.8244742180477729,
+          "coverage_90": 0.875
+        },
+        {
+          "perturbation_id": "PERT_GENE100",
+          "target_symbol": "GENE100",
+          "effect_norm": 3.949312240432278,
+          "pearson_top100": 0.41811040200474275,
+          "pearson_top500": 0.3335313354276936,
+          "retrieval_rank": 16,
+          "direction_concordance": 0.67,
+          "target_pred": -0.10231136030107314,
+          "target_obs": -2.2854691928280926,
+          "coverage_90": 0.9114583333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE109",
+          "target_symbol": "GENE109",
+          "effect_norm": 3.9016205991363364,
+          "pearson_top100": 0.4246284874536556,
+          "pearson_top500": 0.30976659038113813,
+          "retrieval_rank": 16,
+          "direction_concordance": 0.69,
+          "target_pred": -0.0587831680134895,
+          "target_obs": -1.6763523334563553,
+          "coverage_90": 0.8802083333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE118",
+          "target_symbol": "GENE118",
+          "effect_norm": 3.3113866683088364,
+          "pearson_top100": 0.5065641061847828,
+          "pearson_top500": 0.4221392584210736,
+          "retrieval_rank": 2,
+          "direction_concordance": 0.69,
+          "target_pred": 0.10074571542232735,
+          "target_obs": -1.0338129674410923,
+          "coverage_90": 0.9375
+        },
+        {
+          "perturbation_id": "PERT_GENE132",
+          "target_symbol": "GENE132",
+          "effect_norm": 4.6885020498955825,
+          "pearson_top100": 0.42576316877094506,
+          "pearson_top500": 0.35732675947982473,
+          "retrieval_rank": 12,
+          "direction_concordance": 0.76,
+          "target_pred": 0.07309176879405656,
+          "target_obs": -2.7106175364703238,
+          "coverage_90": 0.8958333333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE157",
+          "target_symbol": "GENE157",
+          "effect_norm": 3.266319007507447,
+          "pearson_top100": 0.5132938674972354,
+          "pearson_top500": 0.40472835929522955,
+          "retrieval_rank": 7,
+          "direction_concordance": 0.7,
+          "target_pred": -0.03030818433514284,
+          "target_obs": -1.2130620566549326,
+          "coverage_90": 0.9166666666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE174",
+          "target_symbol": "GENE174",
+          "effect_norm": 4.249935573936648,
+          "pearson_top100": 0.5294087030746927,
+          "pearson_top500": 0.4193874351195278,
+          "retrieval_rank": 7,
+          "direction_concordance": 0.79,
+          "target_pred": -0.03568555545570659,
+          "target_obs": -2.1168105635625247,
+          "coverage_90": 0.8958333333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE178",
+          "target_symbol": "GENE178",
+          "effect_norm": 3.951382574707789,
+          "pearson_top100": 0.2774926828384128,
+          "pearson_top500": 0.26586780896661893,
+          "retrieval_rank": 21,
+          "direction_concordance": 0.66,
+          "target_pred": 0.28144845927671003,
+          "target_obs": -1.655279792621984,
+          "coverage_90": 0.8489583333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE179",
+          "target_symbol": "GENE179",
+          "effect_norm": 3.6351287897680797,
+          "pearson_top100": 0.36747412437130106,
+          "pearson_top500": 0.27514120367270484,
+          "retrieval_rank": 20,
+          "direction_concordance": 0.68,
+          "target_pred": 0.0342960602279741,
+          "target_obs": -1.8327116384006683,
+          "coverage_90": 0.921875
+        },
+        {
+          "perturbation_id": "PERT_GENE183",
+          "target_symbol": "GENE183",
+          "effect_norm": 3.562008045053984,
+          "pearson_top100": 0.3633707173380671,
+          "pearson_top500": 0.27126874228397085,
+          "retrieval_rank": 22,
+          "direction_concordance": 0.61,
+          "target_pred": 0.2501766053751856,
+          "target_obs": -1.3511495983729631,
+          "coverage_90": 0.8958333333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE190",
+          "target_symbol": "GENE190",
+          "effect_norm": 3.4712748875971027,
+          "pearson_top100": 0.4494322275726596,
+          "pearson_top500": 0.3662811425867826,
+          "retrieval_rank": 12,
+          "direction_concordance": 0.79,
+          "target_pred": 0.3091277424227378,
+          "target_obs": -1.4724629720064843,
+          "coverage_90": 0.9322916666666666
+        }
+      ],
+      "retrieval_histogram": [
+        {
+          "bin_start": 1,
+          "bin_end": 1,
+          "count": 1
+        },
+        {
+          "bin_start": 2,
+          "bin_end": 2,
+          "count": 2
+        },
+        {
+          "bin_start": 3,
+          "bin_end": 3,
+          "count": 0
+        },
+        {
+          "bin_start": 4,
+          "bin_end": 4,
+          "count": 1
+        },
+        {
+          "bin_start": 5,
+          "bin_end": 6,
+          "count": 1
+        },
+        {
+          "bin_start": 6,
+          "bin_end": 7,
+          "count": 5
+        },
+        {
+          "bin_start": 8,
+          "bin_end": 8,
+          "count": 0
+        },
+        {
+          "bin_start": 9,
+          "bin_end": 9,
+          "count": 0
+        },
+        {
+          "bin_start": 10,
+          "bin_end": 10,
+          "count": 1
+        },
+        {
+          "bin_start": 11,
+          "bin_end": 11,
+          "count": 1
+        },
+        {
+          "bin_start": 12,
+          "bin_end": 12,
+          "count": 2
+        },
+        {
+          "bin_start": 13,
+          "bin_end": 13,
+          "count": 1
+        },
+        {
+          "bin_start": 14,
+          "bin_end": 14,
+          "count": 0
+        },
+        {
+          "bin_start": 15,
+          "bin_end": 15,
+          "count": 0
+        },
+        {
+          "bin_start": 16,
+          "bin_end": 17,
+          "count": 2
+        },
+        {
+          "bin_start": 17,
+          "bin_end": 18,
+          "count": 1
+        },
+        {
+          "bin_start": 19,
+          "bin_end": 19,
+          "count": 0
+        },
+        {
+          "bin_start": 20,
+          "bin_end": 20,
+          "count": 1
+        },
+        {
+          "bin_start": 21,
+          "bin_end": 21,
+          "count": 2
+        },
+        {
+          "bin_start": 22,
+          "bin_end": 22,
+          "count": 2
+        }
+      ]
+    },
+    "baseline_knn": {
+      "model_id": "baseline_knn",
+      "label": "Nearest-neighbor transfer over the gene network",
+      "available": true,
+      "n_heldout": 23,
+      "pearson_top100": {
+        "mean": 0.3392290500968143,
+        "ci_low": 0.29428522746893937,
+        "ci_high": 0.37696691755463246
+      },
+      "pearson_top500": {
+        "mean": 0.26691087186545764,
+        "ci_low": 0.23524245390003617,
+        "ci_high": 0.30077085580593593
+      },
+      "recall_at_1": {
+        "mean": 0.08695652173913043,
+        "ci_low": 0.0,
+        "ci_high": 0.21739130434782608
+      },
+      "recall_at_5": {
+        "mean": 0.30434782608695654,
+        "ci_low": 0.13043478260869565,
+        "ci_high": 0.5217391304347826
+      },
+      "chance_recall_at_1": 0.043478260869565216,
+      "chance_recall_at_5": 0.21739130434782608,
+      "direction_concordance": {
+        "mean": 0.6565217391304349,
+        "ci_low": 0.6369565217391304,
+        "ci_high": 0.6782717391304347
+      },
+      "target_check": {
+        "mean": -0.06475217982269175,
+        "ci_low": -0.4266112306382774,
+        "ci_high": 0.29710687099289385
+      },
+      "target_reduction_pred_mean": 0.012879500851867128,
+      "target_reduction_obs_mean": -1.6347598387227062,
+      "coverage_90_raw": {
+        "mean": 0.9216485507246377,
+        "ci_low": 0.9123641304347826,
+        "ci_high": 0.931159420289855
+      },
+      "coverage_90_calibrated": {
+        "mean": 0.9216485507246377,
+        "ci_low": 0.9121376811594203,
+        "ci_high": 0.9311650815217392
+      },
+      "by_effect_quartile": {
+        "Q1": {
+          "n": 6,
+          "pearson_top100": {
+            "mean": 0.39020594739967135,
+            "ci_low": 0.2981703733056135,
+            "ci_high": 0.4764803846517223
+          },
+          "direction_concordance": {
+            "mean": 0.6733333333333333,
+            "ci_low": 0.6266249999999999,
+            "ci_high": 0.718375
+          }
+        },
+        "Q2": {
+          "n": 6,
+          "pearson_top100": {
+            "mean": 0.2644394742008661,
+            "ci_low": 0.1924536225857493,
+            "ci_high": 0.3187707206487193
+          },
+          "direction_concordance": {
+            "mean": 0.6283333333333334,
+            "ci_low": 0.5966666666666668,
+            "ci_high": 0.6533333333333334
+          }
+        },
+        "Q3": {
+          "n": 6,
+          "pearson_top100": {
+            "mean": 0.3464238956156745,
+            "ci_low": 0.2951726347163193,
+            "ci_high": 0.3956111467214135
+          },
+          "direction_concordance": {
+            "mean": 0.65,
+            "ci_low": 0.615,
+            "ci_high": 0.6849999999999999
+          }
+        },
+        "Q4": {
+          "n": 5,
+          "pearson_top100": {
+            "mean": 0.35917044978589124,
+            "ci_low": 0.2760174384566176,
+            "ci_high": 0.445827410767594
+          },
+          "direction_concordance": {
+            "mean": 0.678,
+            "ci_low": 0.64595,
+            "ci_high": 0.71
+          }
+        }
+      },
+      "per_perturbation": [
+        {
+          "perturbation_id": "PERT_GENE002",
+          "target_symbol": "GENE002",
+          "effect_norm": 4.398027902567764,
+          "pearson_top100": 0.4687805831871786,
+          "pearson_top500": 0.3860659102897391,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.71,
+          "target_pred": -0.05579679090803059,
+          "target_obs": -2.116646238117305,
+          "coverage_90": 0.9270833333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE006",
+          "target_symbol": "GENE006",
+          "effect_norm": 3.8705387766850428,
+          "pearson_top100": 0.31261171316075803,
+          "pearson_top500": 0.18080866844996907,
+          "retrieval_rank": 17,
+          "direction_concordance": 0.6,
+          "target_pred": 0.21308102611222518,
+          "target_obs": -1.2131290721418277,
+          "coverage_90": 0.8958333333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE017",
+          "target_symbol": "GENE017",
+          "effect_norm": 4.306070823115876,
+          "pearson_top100": 0.3715344693514021,
+          "pearson_top500": 0.31087523393754224,
+          "retrieval_rank": 10,
+          "direction_concordance": 0.66,
+          "target_pred": 0.02791994000162383,
+          "target_obs": -1.9020236308088692,
+          "coverage_90": 0.8958333333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE019",
+          "target_symbol": "GENE019",
+          "effect_norm": 3.3778045864446407,
+          "pearson_top100": 0.24812121361764014,
+          "pearson_top500": 0.2170730996906784,
+          "retrieval_rank": 16,
+          "direction_concordance": 0.65,
+          "target_pred": 0.020836397235537867,
+          "target_obs": -1.084947125084767,
+          "coverage_90": 0.9270833333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE025",
+          "target_symbol": "GENE025",
+          "effect_norm": 3.6099967455175355,
+          "pearson_top100": 0.3381209763028122,
+          "pearson_top500": 0.24982144074647392,
+          "retrieval_rank": 13,
+          "direction_concordance": 0.56,
+          "target_pred": -0.37995318310014375,
+          "target_obs": -1.6427752409219072,
+          "coverage_90": 0.9114583333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE029",
+          "target_symbol": "GENE029",
+          "effect_norm": 3.9128690950317777,
+          "pearson_top100": 0.29396322607418063,
+          "pearson_top500": 0.2546069477329672,
+          "retrieval_rank": 13,
+          "direction_concordance": 0.69,
+          "target_pred": 0.27555627284173223,
+          "target_obs": -1.824004888231245,
+          "coverage_90": 0.9322916666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE038",
+          "target_symbol": "GENE038",
+          "effect_norm": 3.9366925405198194,
+          "pearson_top100": 0.4509299646491647,
+          "pearson_top500": 0.36941730273467327,
+          "retrieval_rank": 3,
+          "direction_concordance": 0.72,
+          "target_pred": -0.00428372586964573,
+          "target_obs": -1.568443917978163,
+          "coverage_90": 0.9427083333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE041",
+          "target_symbol": "GENE041",
+          "effect_norm": 3.9132932197378394,
+          "pearson_top100": 0.31777331235445905,
+          "pearson_top500": 0.22797810501271482,
+          "retrieval_rank": 9,
+          "direction_concordance": 0.65,
+          "target_pred": -0.0003544481192145968,
+          "target_obs": -2.115536717146486,
+          "coverage_90": 0.90625
+        },
+        {
+          "perturbation_id": "PERT_GENE046",
+          "target_symbol": "GENE046",
+          "effect_norm": 3.8986227971306757,
+          "pearson_top100": 0.3077427435178225,
+          "pearson_top500": 0.25808328698243016,
+          "retrieval_rank": 13,
+          "direction_concordance": 0.65,
+          "target_pred": -0.19858302272263315,
+          "target_obs": -1.3429887808959906,
+          "coverage_90": 0.8854166666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE071",
+          "target_symbol": "GENE071",
+          "effect_norm": 3.8199407093778444,
+          "pearson_top100": 0.21777090571148394,
+          "pearson_top500": 0.1568636660923267,
+          "retrieval_rank": 14,
+          "direction_concordance": 0.64,
+          "target_pred": 0.004121771788194429,
+          "target_obs": -1.4399626526627016,
+          "coverage_90": 0.890625
+        },
+        {
+          "perturbation_id": "PERT_GENE075",
+          "target_symbol": "GENE075",
+          "effect_norm": 3.4747790517171944,
+          "pearson_top100": 0.4979790596478813,
+          "pearson_top500": 0.4098871657922848,
+          "retrieval_rank": 1,
+          "direction_concordance": 0.76,
+          "target_pred": -0.12178360332076273,
+          "target_obs": -1.4521510223657894,
+          "coverage_90": 0.953125
+        },
+        {
+          "perturbation_id": "PERT_GENE078",
+          "target_symbol": "GENE078",
+          "effect_norm": 3.288538375921889,
+          "pearson_top100": 0.4660722018578742,
+          "pearson_top500": 0.38957320240636306,
+          "retrieval_rank": 4,
+          "direction_concordance": 0.65,
+          "target_pred": -0.1788398151863131,
+          "target_obs": -0.7246641344039985,
+          "coverage_90": 0.9427083333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE091",
+          "target_symbol": "GENE091",
+          "effect_norm": 4.138081628165506,
+          "pearson_top100": 0.25322784367937795,
+          "pearson_top500": 0.22195461875895978,
+          "retrieval_rank": 5,
+          "direction_concordance": 0.62,
+          "target_pred": 0.2728865232837042,
+          "target_obs": -1.8244742180477729,
+          "coverage_90": 0.8645833333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE100",
+          "target_symbol": "GENE100",
+          "effect_norm": 3.949312240432278,
+          "pearson_top100": 0.3918734612669141,
+          "pearson_top500": 0.307883302528926,
+          "retrieval_rank": 9,
+          "direction_concordance": 0.61,
+          "target_pred": -0.18703563650188948,
+          "target_obs": -2.2854691928280926,
+          "coverage_90": 0.9583333333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE109",
+          "target_symbol": "GENE109",
+          "effect_norm": 3.9016205991363364,
+          "pearson_top100": 0.3702461113042301,
+          "pearson_top500": 0.26261351769798214,
+          "retrieval_rank": 10,
+          "direction_concordance": 0.64,
+          "target_pred": -0.33111170568961984,
+          "target_obs": -1.6763523334563553,
+          "coverage_90": 0.921875
+        },
+        {
+          "perturbation_id": "PERT_GENE118",
+          "target_symbol": "GENE118",
+          "effect_norm": 3.3113866683088364,
+          "pearson_top100": 0.43416564666137125,
+          "pearson_top500": 0.32697617025504616,
+          "retrieval_rank": 6,
+          "direction_concordance": 0.67,
+          "target_pred": 0.07106730305981732,
+          "target_obs": -1.0338129674410923,
+          "coverage_90": 0.9479166666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE132",
+          "target_symbol": "GENE132",
+          "effect_norm": 4.6885020498955825,
+          "pearson_top100": 0.251048517786465,
+          "pearson_top500": 0.20354240072190294,
+          "retrieval_rank": 20,
+          "direction_concordance": 0.67,
+          "target_pred": 0.2073010601053286,
+          "target_obs": -2.7106175364703238,
+          "coverage_90": 0.90625
+        },
+        {
+          "perturbation_id": "PERT_GENE157",
+          "target_symbol": "GENE157",
+          "effect_norm": 3.266319007507447,
+          "pearson_top100": 0.21355439256559847,
+          "pearson_top500": 0.18395195741371295,
+          "retrieval_rank": 19,
+          "direction_concordance": 0.58,
+          "target_pred": 0.024096414116362784,
+          "target_obs": -1.2130620566549326,
+          "coverage_90": 0.953125
+        },
+        {
+          "perturbation_id": "PERT_GENE174",
+          "target_symbol": "GENE174",
+          "effect_norm": 4.249935573936648,
+          "pearson_top100": 0.45126083492503255,
+          "pearson_top500": 0.3499656081844693,
+          "retrieval_rank": 5,
+          "direction_concordance": 0.73,
+          "target_pred": 0.054462366240113524,
+          "target_obs": -2.1168105635625247,
+          "coverage_90": 0.9375
+        },
+        {
+          "perturbation_id": "PERT_GENE178",
+          "target_symbol": "GENE178",
+          "effect_norm": 3.951382574707789,
+          "pearson_top100": 0.2537572980450984,
+          "pearson_top500": 0.22670428725901537,
+          "retrieval_rank": 16,
+          "direction_concordance": 0.59,
+          "target_pred": 0.09456455787849655,
+          "target_obs": -1.655279792621984,
+          "coverage_90": 0.921875
+        },
+        {
+          "perturbation_id": "PERT_GENE179",
+          "target_symbol": "GENE179",
+          "effect_norm": 3.6351287897680797,
+          "pearson_top100": 0.3034162014473532,
+          "pearson_top500": 0.23357968226358974,
+          "retrieval_rank": 17,
+          "direction_concordance": 0.66,
+          "target_pred": -0.06252662275136735,
+          "target_obs": -1.8327116384006683,
+          "coverage_90": 0.9322916666666666
+        },
+        {
+          "perturbation_id": "PERT_GENE183",
+          "target_symbol": "GENE183",
+          "effect_norm": 3.562008045053984,
+          "pearson_top100": 0.10697430506496684,
+          "pearson_top500": 0.09302286708001073,
+          "retrieval_rank": 22,
+          "direction_concordance": 0.66,
+          "target_pred": 0.4576703690662861,
+          "target_obs": -1.3511495983729631,
+          "coverage_90": 0.9114583333333334
+        },
+        {
+          "perturbation_id": "PERT_GENE190",
+          "target_symbol": "GENE190",
+          "effect_norm": 3.4712748875971027,
+          "pearson_top100": 0.48134317004766297,
+          "pearson_top500": 0.31770161087374776,
+          "retrieval_rank": 4,
+          "direction_concordance": 0.73,
+          "target_pred": 0.09293307203314152,
+          "target_obs": -1.4724629720064843,
+          "coverage_90": 0.9322916666666666
+        }
+      ],
+      "retrieval_histogram": [
+        {
+          "bin_start": 1,
+          "bin_end": 1,
+          "count": 2
+        },
+        {
+          "bin_start": 2,
+          "bin_end": 2,
+          "count": 0
+        },
+        {
+          "bin_start": 3,
+          "bin_end": 3,
+          "count": 1
+        },
+        {
+          "bin_start": 4,
+          "bin_end": 4,
+          "count": 2
+        },
+        {
+          "bin_start": 5,
+          "bin_end": 6,
+          "count": 2
+        },
+        {
+          "bin_start": 6,
+          "bin_end": 7,
+          "count": 1
+        },
+        {
+          "bin_start": 8,
+          "bin_end": 8,
+          "count": 0
+        },
+        {
+          "bin_start": 9,
+          "bin_end": 9,
+          "count": 2
+        },
+        {
+          "bin_start": 10,
+          "bin_end": 10,
+          "count": 2
+        },
+        {
+          "bin_start": 11,
+          "bin_end": 11,
+          "count": 0
+        },
+        {
+          "bin_start": 12,
+          "bin_end": 12,
+          "count": 0
+        },
+        {
+          "bin_start": 13,
+          "bin_end": 13,
+          "count": 3
+        },
+        {
+          "bin_start": 14,
+          "bin_end": 14,
+          "count": 1
+        },
+        {
+          "bin_start": 15,
+          "bin_end": 15,
+          "count": 0
+        },
+        {
+          "bin_start": 16,
+          "bin_end": 17,
+          "count": 2
+        },
+        {
+          "bin_start": 17,
+          "bin_end": 18,
+          "count": 2
+        },
+        {
+          "bin_start": 19,
+          "bin_end": 19,
+          "count": 1
+        },
+        {
+          "bin_start": 20,
+          "bin_end": 20,
+          "count": 1
+        },
+        {
+          "bin_start": 21,
+          "bin_end": 21,
+          "count": 0
+        },
+        {
+          "bin_start": 22,
+          "bin_end": 22,
+          "count": 1
+        }
+      ]
+    },
+    "gears": {
+      "model_id": "gears",
+      "label": "GEARS (if available)",
+      "available": false,
+      "n_heldout": 23,
+      "pearson_top100": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "pearson_top500": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "recall_at_1": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "recall_at_5": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "chance_recall_at_1": 0.0,
+      "chance_recall_at_5": 0.0,
+      "direction_concordance": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "target_check": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "target_reduction_pred_mean": 0.0,
+      "target_reduction_obs_mean": 0.0,
+      "coverage_90_raw": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "coverage_90_calibrated": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "by_effect_quartile": {
+        "Q1": {
+          "n": 0,
+          "pearson_top100": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "direction_concordance": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "Q2": {
+          "n": 0,
+          "pearson_top100": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "direction_concordance": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "Q3": {
+          "n": 0,
+          "pearson_top100": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "direction_concordance": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "Q4": {
+          "n": 0,
+          "pearson_top100": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "direction_concordance": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "per_perturbation": [],
+      "retrieval_histogram": []
+    }
+  },
+  "comparisons": [
+    {
+      "model_id": "ensemble-v1",
+      "baseline_id": "baseline_mean",
+      "metric": "pearson_top100",
+      "delta": 0.20286179680129834,
+      "ci_low": 0.16392419600351682,
+      "ci_high": 0.24104005702065953,
+      "improved": true
+    },
+    {
+      "model_id": "ensemble-v1",
+      "baseline_id": "baseline_mean",
+      "metric": "pearson_top500",
+      "delta": 0.2286393197694188,
+      "ci_low": 0.19028770038747939,
+      "ci_high": 0.2668838403901074,
+      "improved": true
+    },
+    {
+      "model_id": "ensemble-v1",
+      "baseline_id": "baseline_mean",
+      "metric": "recall_at_5",
+      "delta": 0.782608695652174,
+      "ci_low": 0.6086956521739131,
+      "ci_high": 0.9565217391304348,
+      "improved": true
+    },
+    {
+      "model_id": "ensemble-v1",
+      "baseline_id": "baseline_mean",
+      "metric": "direction_concordance",
+      "delta": 0.023913043478260877,
+      "ci_low": 0.004336956521739125,
+      "ci_high": 0.04217391304347826,
+      "improved": true
+    },
+    {
+      "model_id": "ensemble-v1",
+      "baseline_id": "baseline_ridge",
+      "metric": "pearson_top100",
+      "delta": 0.23673787546554367,
+      "ci_low": 0.20313025546801966,
+      "ci_high": 0.27194922995379056,
+      "improved": true
+    },
+    {
+      "model_id": "ensemble-v1",
+      "baseline_id": "baseline_ridge",
+      "metric": "pearson_top500",
+      "delta": 0.25619157149461275,
+      "ci_low": 0.22103118256898122,
+      "ci_high": 0.29038605953150093,
+      "improved": true
+    },
+    {
+      "model_id": "ensemble-v1",
+      "baseline_id": "baseline_ridge",
+      "metric": "recall_at_5",
+      "delta": 0.782608695652174,
+      "ci_low": 0.6086956521739131,
+      "ci_high": 0.9130434782608695,
+      "improved": true
+    },
+    {
+      "model_id": "ensemble-v1",
+      "baseline_id": "baseline_ridge",
+      "metric": "direction_concordance",
+      "delta": 0.03782608695652174,
+      "ci_low": 0.022173913043478252,
+      "ci_high": 0.05217391304347827,
+      "improved": true
+    },
+    {
+      "model_id": "ensemble-v1",
+      "baseline_id": "baseline_knn",
+      "metric": "pearson_top100",
+      "delta": 0.3434384610328199,
+      "ci_low": 0.3039250070057913,
+      "ci_high": 0.3866466361607549,
+      "improved": true
+    },
+    {
+      "model_id": "ensemble-v1",
+      "baseline_id": "baseline_knn",
+      "metric": "pearson_top500",
+      "delta": 0.34690825473033,
+      "ci_low": 0.3088522065048409,
+      "ci_high": 0.3821762086566801,
+      "improved": true
+    },
+    {
+      "model_id": "ensemble-v1",
+      "baseline_id": "baseline_knn",
+      "metric": "recall_at_5",
+      "delta": 0.6956521739130435,
+      "ci_low": 0.5206521739130435,
+      "ci_high": 0.8695652173913043,
+      "improved": true
+    },
+    {
+      "model_id": "ensemble-v1",
+      "baseline_id": "baseline_knn",
+      "metric": "direction_concordance",
+      "delta": 0.09304347826086955,
+      "ci_low": 0.07608695652173914,
+      "ci_high": 0.10999999999999999,
+      "improved": true
+    }
+  ],
+  "dataset_version": "fixture-crispr-pilot@v1-b8f3aca5ed56",
+  "seed": 13,
+  "gene_index_hash": "d918faecdb8a308e",
+  "calibration": {
+    "scale": 6.7607100936671465,
+    "z_value": 1.6448536269514722,
+    "level": 0.9,
+    "raw_coverage_calib": 0.20572916666666666,
+    "calibrated_coverage_calib": 0.9016927083333333,
+    "n_pairs": 1536,
+    "quantile_residual": 11.120378518335833,
+    "method": "conformal-multiplicative"
+  },
+  "training_log": {
+    "members": [
+      {
+        "member_index": 0,
+        "seed": 13011,
+        "n_bootstrap_perturbations": 76,
+        "n_train_perturbations": 93,
+        "final_losses": {
+          "loss": 0.07545740902423859,
+          "mse": 0.05040821433067322,
+          "nce": 0.04461153969168663,
+          "sign": 0.009144733659923077,
+          "epoch_mean_loss": 0.2564999423921108
+        }
+      },
+      {
+        "member_index": 1,
+        "seed": 13108,
+        "n_bootstrap_perturbations": 74,
+        "n_train_perturbations": 93,
+        "final_losses": {
+          "loss": 0.06980450451374054,
+          "mse": 0.049868687987327576,
+          "nce": 0.03355230763554573,
+          "sign": 0.010532219894230366,
+          "epoch_mean_loss": 0.19904028251767159
+        }
+      },
+      {
+        "member_index": 2,
+        "seed": 13205,
+        "n_bootstrap_perturbations": 72,
+        "n_train_perturbations": 93,
+        "final_losses": {
+          "loss": 0.3687027096748352,
+          "mse": 0.04419948533177376,
+          "nce": 0.645032525062561,
+          "sign": 0.006623186636716127,
+          "epoch_mean_loss": 0.3284326096375783
+        }
+      },
+      {
+        "member_index": 3,
+        "seed": 13302,
+        "n_bootstrap_perturbations": 74,
+        "n_train_perturbations": 93,
+        "final_losses": {
+          "loss": 0.06140422821044922,
+          "mse": 0.06001190468668938,
+          "nce": 0.0001023050572257489,
+          "sign": 0.004470565356314182,
+          "epoch_mean_loss": 0.20799100399017334
+        }
+      },
+      {
+        "member_index": 4,
+        "seed": 13399,
+        "n_bootstrap_perturbations": 79,
+        "n_train_perturbations": 93,
+        "final_losses": {
+          "loss": 0.09557394683361053,
+          "mse": 0.047316160053014755,
+          "nce": 0.09323830902576447,
+          "sign": 0.005462118424475193,
+          "epoch_mean_loss": 0.24867838993668556
+        }
+      }
+    ],
+    "model_type": "residual_mlp",
+    "prior_enabled": true
+  },
+  "model_checkpoint_hash": "sha256:1fafc6db4939edbee11a7be4b2b3b6b3143076365bcb06b85af6947dd1bf8d49"
+}

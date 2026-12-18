@@ -1,0 +1,58 @@
+{
+  "expected_outcome": {
+    "pds_strictly_beats_mean": true,
+    "pds_beats_ridge": true,
+    "des_beats_mean": true,
+    "des_beats_ridge": true,
+    "mae_beats_mean": true,
+    "mae_beats_ridge": true,
+    "stage1_pass": true
+  },
+  "cell_eval2_verdict": {
+    "engine": "cell-eval2",
+    "split": "test",
+    "metrics": [
+      "expr_mae",
+      "pds_l1",
+      "pds_l2",
+      "pds_cosine",
+      "de_wilcoxon_overlap",
+      "de_wilcoxon_precision",
+      "delta_mae",
+      "delta_pearson"
+    ],
+    "headline": {
+      "pds_l1": 0.683794466403162,
+      "de_wilcoxon_overlap": 0.7478260869565218,
+      "expr_mae": 0.12300130254390869
+    },
+    "baseline_mean": {
+      "pds_l1": 0.5335968379446641,
+      "de_wilcoxon_overlap": 0.0,
+      "expr_mae": 0.12888901735225836
+    },
+    "baseline_ridge": {
+      "pds_l1": 0.5909090909090908,
+      "de_wilcoxon_overlap": 0.0,
+      "expr_mae": 0.12911628812383355
+    },
+    "checks": {
+      "pds_strictly_beats_mean": true,
+      "pds_beats_ridge": true,
+      "des_beats_ridge": true,
+      "mae_beats_ridge": true,
+      "mae_beats_mean": true,
+      "des_beats_mean": true
+    },
+    "stage1_pass": true,
+    "failed_checks": [],
+    "pass": true
+  },
+  "internal": {
+    "beats_baselines": true,
+    "beat_mean": true,
+    "beat_ridge": true,
+    "failing_baselines": [],
+    "failing_note": ""
+  }
+}

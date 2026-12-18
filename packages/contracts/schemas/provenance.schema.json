@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://virtualcell3d.local/schemas/provenance.schema.json",
+  "title": "Provenance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dataset_version", "model_checkpoint_hash", "code_commit", "seed", "calibration_status"],
+  "properties": {
+    "dataset_version": { "type": "string", "minLength": 1 },
+    "model_checkpoint_hash": { "type": "string", "pattern": "^(sha256:[0-9a-f]{64}|none)$" },
+    "code_commit": { "type": "string", "minLength": 1 },
+    "seed": { "type": ["integer", "null"] },
+    "calibration_status": { "type": ["string", "null"] }
+  }
+}

@@ -1,0 +1,168 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      perf:
+        description: "Run the 25k-node frame-time benchmark (informational on GPU-less runners)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.11"
+  NODE_VERSION: "20"
+  # CPU-only PyTorch wheels: smaller + faster installs on hosted runners.
+  UV_TORCH_BACKEND: cpu
+
+jobs:
+  python-tests:
+    name: ML + API tests (pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.5.x"
+          enable-cache: true
+      - name: Install uv workspace
+        run: uv sync --all-packages
+      - name: Build fixture .h5ad (smoke)
+        run: uv run python -m virtualcell_ml.cli build-fixture --seed 13
+      - name: pytest (ML unit/property/regression + API contract/endpoint/ACL)
+        run: uv run pytest services/ml/tests services/api/tests
+
+  web-checks:
+    name: Web typecheck, unit tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Typecheck
+        run: pnpm --filter @vcell/web typecheck
+      - name: Unit tests (vitest)
+        run: pnpm --filter @vcell/web test
+      - name: Build (tsc -b && vite build)
+        run: pnpm --filter @vcell/web build
+
+  e2e:
+    name: Playwright E2E + performance benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    needs: [python-tests, web-checks]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.5.x"
+          enable-cache: true
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install uv workspace
+        run: uv sync --all-packages
+      - name: Build fixture artifacts (deterministic pipeline, seed 13)
+        env:
+          VCELL_ARTIFACT_DIR: ${{ github.workspace }}/artifacts
+          VCELL_RAW_DIR: ${{ github.workspace }}/data/raw
+          VCELL_CODE_COMMIT: ${{ github.sha }}
+        run: uv run python -m virtualcell_ml.cli pipeline --seed 13
+      - name: Start API on :8000
+        env:
+          VCELL_ARTIFACT_DIR: ${{ github.workspace }}/artifacts
+          VCELL_DATABASE_URL: sqlite:///./ci-vcell.db
+          VCELL_DEV_AUTH: "true"
+          VCELL_CODE_COMMIT: ${{ github.sha }}
+        run: |
+          nohup uv run vcell-api > /tmp/vcell-api.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8000/healthz >/dev/null 2>&1; then
+              echo "API healthy after ${i}s"
+              curl -fsS http://127.0.0.1:8000/healthz
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "API did not become healthy" >&2
+          cat /tmp/vcell-api.log
+          exit 1
+      - name: Install web dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Build web
+        run: pnpm --filter @vcell/web build
+      - name: Install Playwright Chromium
+        run: pnpm --filter @vcell/web exec playwright install --with-deps chromium
+      - name: Playwright E2E (visual goldens skip until recorded)
+        env:
+          # vite preview proxies /api + /healthz to this target (playwright.config.ts webServer).
+          VITE_API_PROXY_TARGET: http://127.0.0.1:8000
+        run: pnpm --filter @vcell/web test:e2e
+      - name: Frame-time benchmark at 25k nodes (informational on software GL)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.perf }}
+        continue-on-error: true
+        env:
+          # Software rasterizers on hosted runners cannot hold 16.7 ms; record the numbers only.
+          VCELL_BENCH_ENFORCE: "0"
+        run: pnpm --filter @vcell/web perf:benchmark
+
+  docker:
+    name: Docker images + compose config
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    needs: [python-tests, web-checks]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate docker-compose.yml
+        run: docker compose -f infra/docker-compose.yml config -q
+      - uses: docker/setup-buildx-action@v3
+      - name: Build ML image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/ml.Dockerfile
+          push: false
+          tags: virtualcell3d/ml:ci
+          cache-from: type=gha,scope=ml
+          cache-to: type=gha,mode=max,scope=ml
+      - name: Build API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/api.Dockerfile
+          push: false
+          tags: virtualcell3d/api:ci
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+      - name: Build web image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/web.Dockerfile
+          push: false
+          tags: virtualcell3d/web:ci
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web

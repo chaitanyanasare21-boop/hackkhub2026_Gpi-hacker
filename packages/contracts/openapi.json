@@ -1,0 +1,272 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "VirtualCell3D API",
+    "version": "1.0.0",
+    "description": "Predicted perturbation responses, held-out evaluation, and active-learning budget ledger. Every response carries provenance: dataset_version, model_checkpoint_hash, code_commit."
+  },
+  "servers": [{ "url": "/" }],
+  "paths": {
+    "/api/v1/me": {
+      "get": {
+        "operationId": "getMe",
+        "summary": "Current principal, role and permissions",
+        "responses": {
+          "200": { "description": "MeResponse", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MeResponse" } } } },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/api/v1/datasets": {
+      "get": {
+        "operationId": "listDatasets",
+        "summary": "List visible datasets with split counts",
+        "responses": {
+          "200": { "description": "DatasetsResponse", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/DatasetsResponse" } } } }
+        }
+      }
+    },
+    "/api/v1/perturbations": {
+      "get": {
+        "operationId": "listPerturbations",
+        "summary": "Search perturbations by symbol/id, optionally filter by split",
+        "parameters": [
+          { "name": "query", "in": "query", "schema": { "type": "string" }, "required": false },
+          { "name": "split", "in": "query", "schema": { "type": "string", "enum": ["train", "val", "calib", "test", "held_out"] }, "required": false },
+          { "name": "dataset", "in": "query", "schema": { "type": "string" }, "required": false },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 500, "default": 50 }, "required": false }
+        ],
+        "responses": {
+          "200": { "description": "PerturbationsResponse", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PerturbationsResponse" } } } }
+        }
+      }
+    },
+    "/api/v1/perturbations/{perturbation_id}/prediction": {
+      "get": {
+        "operationId": "getPrediction",
+        "summary": "Binary prediction bundle: uint32 header length + JSON header + little-endian Float32 vectors",
+        "parameters": [
+          { "name": "perturbation_id", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "dataset", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Prediction bundle (header + binary vectors)", "content": { "application/octet-stream": { "schema": { "type": "string", "format": "binary" } } } },
+          "404": { "description": "Unknown perturbation" }
+        }
+      }
+    },
+    "/api/v1/genes": {
+      "get": {
+        "operationId": "listGenes",
+        "summary": "Gene table joined with network community, expression and GO annotations",
+        "parameters": [
+          { "name": "dataset", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "query", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 1, "maximum": 10000, "default": 2000 } }
+        ],
+        "responses": {
+          "200": { "description": "GenesResponse", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/GenesResponse" } } } }
+        }
+      }
+    },
+    "/api/v1/genes/layout": {
+      "get": {
+        "operationId": "getGeneLayout",
+        "summary": "Precomputed gene-network layout binary, ETag-cached",
+        "parameters": [
+          { "name": "dataset", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "version", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Layout bundle (header + binary coordinates)", "content": { "application/octet-stream": { "schema": { "type": "string", "format": "binary" } } } },
+          "304": { "description": "Not modified" }
+        }
+      }
+    },
+    "/api/v1/eval/metrics": {
+      "get": {
+        "operationId": "getEvalMetrics",
+        "summary": "Backend-computed held-out evaluation metrics with baseline comparisons and CIs",
+        "parameters": [
+          { "name": "model", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "dataset", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "EvalMetricsResponse", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/EvalMetricsResponse" } } } }
+        }
+      }
+    },
+    "/api/v1/al/runs": {
+      "get": {
+        "operationId": "listALRuns",
+        "summary": "List active-learning runs",
+        "responses": {
+          "200": { "description": "ALRun[]" }
+        }
+      },
+      "post": {
+        "operationId": "createALRun",
+        "summary": "Create an active-learning run with policy, objective and fixed budget",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ALRunCreate" } } } },
+        "responses": {
+          "201": { "description": "ALRunDetailResponse" },
+          "403": { "description": "Viewer role cannot create runs" },
+          "422": { "description": "Validation error" }
+        }
+      }
+    },
+    "/api/v1/al/runs/{run_id}": {
+      "get": {
+        "operationId": "getALRun",
+        "summary": "Run detail with rounds",
+        "parameters": [{ "name": "run_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "ALRunDetailResponse" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/v1/al/runs/{run_id}/rounds": {
+      "post": {
+        "operationId": "proposeALRound",
+        "summary": "Propose the next batch under the run policy and budget ledger invariants",
+        "parameters": [{ "name": "run_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "201": { "description": "ALRoundResponse" },
+          "403": { "description": "Forbidden" },
+          "409": { "description": "Budget exhausted, pending observations, or duplicate gene" }
+        }
+      }
+    },
+    "/api/v1/al/runs/{run_id}/rounds/{round_index}/observations": {
+      "post": {
+        "operationId": "submitALObservations",
+        "summary": "Upload observed results for a proposed batch (validated against the batch)",
+        "parameters": [
+          { "name": "run_id", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "round_index", "in": "path", "required": true, "schema": { "type": "integer", "minimum": 0 } }
+        ],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ALObservationsRequest" } } } },
+        "responses": {
+          "200": { "description": "ALObservationsResponse" },
+          "403": { "description": "Forbidden" },
+          "409": { "description": "Round mismatch / duplicate" },
+          "422": { "description": "Validation error" }
+        }
+      }
+    },
+    "/api/v1/al/runs/{run_id}/ledger": {
+      "get": {
+        "operationId": "getALLedger",
+        "summary": "Append-only budget ledger for a run",
+        "parameters": [{ "name": "run_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "ALLedgerResponse" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/v1/al/simulation": {
+      "get": {
+        "operationId": "getALSimulation",
+        "summary": "Policy-comparison simulation curves (paired-seed bootstrap CIs)",
+        "parameters": [{ "name": "dataset", "in": "query", "required": false, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "ALSimulationResponse" } }
+      }
+    },
+    "/api/v1/audit": {
+      "get": {
+        "operationId": "getAuditLog",
+        "summary": "Audit log (admin only)",
+        "parameters": [{ "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 100 } }],
+        "responses": { "200": { "description": "AuditResponse" }, "403": { "description": "Admin only" } }
+      }
+    },
+    "/api/v1/oracle/blind": {
+      "get": {
+        "operationId": "runBlindOracle",
+        "summary": "Run the live blind-oracle 10-round loop (adaptive vs random vs linear) on a fresh synthetic unseen screen for the chosen cell line and blind seed",
+        "parameters": [
+          { "name": "cell_line", "in": "query", "required": false, "schema": { "type": "string", "enum": ["K562", "RPE1"], "default": "K562" } },
+          { "name": "blind_seed", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 0, "maximum": 2000000000, "default": 2026 } },
+          { "name": "n_seeds", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 1, "maximum": 8, "default": 1 } },
+          { "name": "rounds", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 1, "maximum": 10, "default": 10 } },
+          { "name": "batch_size", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 1, "maximum": 20, "default": 20 } },
+          { "name": "alpha", "in": "query", "required": false, "schema": { "type": "number", "minimum": 0.05, "maximum": 100, "default": 3 } }
+        ],
+        "responses": {
+          "200": { "description": "BlindOracleResponse", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/BlindOracleResponse" } } } },
+          "422": { "description": "Invalid cell line or oracle spec" }
+        }
+      }
+    },
+    "/api/v1/jobs": {
+      "post": {
+        "operationId": "createJob",
+        "summary": "Dispatch a training/evaluation or AL-simulation job (admin only); progress streams on WS /api/v1/jobs/{id}/events",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["kind"], "properties": { "kind": { "enum": ["pipeline", "al_simulation"] }, "seed": { "type": "integer" }, "skip_sim": { "type": "boolean" } } } } } },
+        "responses": { "202": { "description": "JobAccepted" }, "403": { "description": "Admin only" } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Provenance": {
+        "type": "object",
+        "required": ["dataset_version", "model_checkpoint_hash", "code_commit", "seed", "calibration_status"],
+        "properties": {
+          "dataset_version": { "type": "string" },
+          "model_checkpoint_hash": { "type": "string" },
+          "code_commit": { "type": "string" },
+          "seed": { "type": ["integer", "null"] },
+          "calibration_status": { "type": ["string", "null"] }
+        }
+      },
+      "MeResponse": { "type": "object", "properties": { "subject": { "type": "string" }, "role": { "type": "string" }, "auth_mode": { "type": "string" } } },
+      "DatasetsResponse": { "type": "object", "properties": { "datasets": { "type": "array" } } },
+      "PerturbationsResponse": { "type": "object", "properties": { "perturbations": { "type": "array" } } },
+      "GenesResponse": { "type": "object", "properties": { "dataset_version": { "type": "string" }, "genes": { "type": "array" } } },
+      "EvalMetricsResponse": { "type": "object", "properties": { "headline_model": { "type": "string" }, "beats_baselines": { "type": "boolean" }, "metrics": { "type": "object" }, "comparisons": { "type": "array" } } },
+      "ALRunCreate": {
+        "type": "object",
+        "required": ["dataset_id", "objective", "policy", "budget", "batch_size", "turnaround_hours", "seed"],
+        "properties": {
+          "dataset_id": { "type": "string" },
+          "name": { "type": "string" },
+          "objective": { "enum": ["find_hits", "learn_model"] },
+          "policy": { "enum": ["default_hybrid", "random", "uncertainty", "greedy_expected_effect"] },
+          "budget": { "type": "integer", "minimum": 1 },
+          "batch_size": { "type": "integer", "minimum": 1 },
+          "turnaround_hours": { "type": "number", "exclusiveMinimum": 0 },
+          "seed": { "type": "integer" },
+          "candidate_symbols": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "BlindOracleResponse": {
+        "type": "object",
+        "required": ["provenance", "oracle", "curves", "comparisons", "verdict", "runtime_sec"],
+        "properties": {
+          "provenance": { "$ref": "#/components/schemas/Provenance" },
+          "oracle": { "type": "object" },
+          "curves": { "type": "object" },
+          "comparisons": { "type": "array" },
+          "verdict": { "type": "object" },
+          "runtime_sec": { "type": "number" }
+        }
+      },
+      "ALObservationsRequest": {
+        "type": "object",
+        "required": ["observations"],
+        "properties": {
+          "note": { "type": "string" },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["gene_id", "symbol", "observed_effect_norm"],
+              "properties": {
+                "gene_id": { "type": "integer" },
+                "symbol": { "type": "string" },
+                "observed_effect_norm": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

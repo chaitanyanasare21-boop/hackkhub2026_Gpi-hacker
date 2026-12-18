@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VirtualCell3D — Outputs &amp; Results</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topnav">
+  <div class="brand"><span class="dot"></span> VirtualCell3D <span class="sub">Outputs &amp; Results</span></div>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#stage1">Stage 1</a>
+    <a href="#stage2">Stage 2 / AL</a>
+    <a href="#uncertainty">Uncertainty</a>
+    <a href="#unseen">Unseen &amp; swap</a>
+    <a href="#ablations">Ablations</a>
+    <a href="#gene-activity">Gene activity</a>
+    <a href="#correctness">Audit</a>
+    <a href="#downloads">Downloads</a>
+  </nav>
+  <a id="workbench-link" class="btn btn-accent" href="/">Open 3D workbench</a>
+</header>
+
+<main>
+<!-- ============================================================ OVERVIEW -->
+<section id="overview" class="section hero">
+  <div class="pill-row">
+    <span class="pill predicted">PREDICTED</span>
+    <span class="pill observed">OBSERVED</span>
+    <span class="pill neutral">Generated from <code>VirtualCell3D/outputs/</code></span>
+  </div>
+  <h1>Perturbation outputs for unseen data</h1>
+  <p class="lead">
+    External-facing results site built from the <code>outputs/</code> audit bundle: perturbation prediction
+    fidelity on unseen perturbations (Stage&nbsp;1), the live blind-oracle active-learning loop
+    (Stage&nbsp;2, K562 and RPE1), uncertainty calibration, ablations, the correctness audit, and
+    <strong>predicted gene activity on the cell body</strong> for every perturbation.
+  </p>
+  <p class="lead small">
+    Every model output is labelled <span class="pill predicted sm">PREDICTED</span>; real or held-out
+    measurements are labelled <span class="pill observed sm">OBSERVED</span>. No metric is shown without
+    its baseline. Gene positions in the cell-body view are schematic network-layout coordinates, not
+    subcellular localization.
+  </p>
+
+  <div id="verdict-badges" class="verdict-grid"></div>
+
+  <div class="panel">
+    <h2>Provenance</h2>
+    <div id="provenance-line" class="kv-grid"></div>
+  </div>
+
+  <h2>Expected outcome &amp; judging rubric</h2>
+  <div id="rubric-cards" class="rubric-grid"></div>
+
+  <div class="panel">
+    <h2>Honest caveats</h2>
+    <ul id="caveats-list" class="caveats"></ul>
+  </div>
+</section>
+
+<!-- ============================================================ STAGE 1 -->
+<section id="stage1" class="section">
+  <h1><span class="sec-num">1</span> Stage 1 — perturbation prediction fidelity on unseen perturbations</h1>
+  <p class="lead">
+    Held-out test perturbations are judged with the external <strong>cell-eval2</strong> engine (PDS,
+    DE overlap, expression MAE) against Perturbation-Mean, Ridge-Linear and kNN baselines, plus internal
+    metrics with 95% bootstrap CIs. Splits are by perturbation with zero leakage.
+  </p>
+  <div id="stage1-verdict" class="badge-row"></div>
+  <div class="panel"><h2>Headline vs baselines (cell-eval2, test split)</h2>
+    <div id="chart-stage1" class="chart"></div>
+    <div id="legend-stage1" class="legend"></div>
+  </div>
+  <div class="grid-2">
+    <div class="panel"><h2>cell-eval2 aggregate metrics</h2>
+      <div id="table-ce-aggregate" class="table-wrap"></div>
+      <p class="hint">Source: <code>stage1/cell_eval2_aggregate.csv</code>. Higher is better except MAE (lower is better).</p>
+    </div>
+    <div class="panel"><h2>Paired comparisons vs baselines</h2>
+      <div id="table-ce-comparisons" class="table-wrap"></div>
+      <p class="hint">Source: <code>stage1/cell_eval2_comparisons.csv</code>. Paired bootstrap 95% CI.</p>
+    </div>
+  </div>
+  <div class="panel"><h2>Internal metrics (Pearson@top100, direction concordance, recall)</h2>
+    <div id="table-internal" class="table-wrap"></div>
+    <p class="hint">Source: <code>stage1/internal_model_table.csv</code>. <span class="pill predicted sm">PREDICTED</span> vs held-out <span class="pill observed sm">OBSERVED</span>.</p>
+  </div>
+  <div class="panel"><h2>Conformal calibration</h2><div id="stage1-calibration" class="kv-grid"></div></div>
+</section>
+
+<!-- ============================================================ STAGE 2 -->
+<section id="stage2" class="section">
+  <h1><span class="sec-num">2</span> Stage 2 — active-learning gain (blind oracle)</h1>
+  <p class="lead">
+    A 10-round active-learning loop (batch 20, 32 never-acquired probes) compares the adaptive
+    uncertainty-driven policy against <strong>Uniform Random</strong> and <strong>Ridge-Linear</strong>
+    acquisition on parameterized synthetic K562 / RPE1 blind screens. The live app can swap the cell line
+    and reseed the blind split at any time.
+  </p>
+  <div class="toolbar">
+    <div class="seg" id="stage2-lines" role="group" aria-label="Cell line"></div>
+    <span class="hint" id="stage2-seed-note"></span>
+  </div>
+  <div class="panel"><h2>Learning curve — probe Pearson@top100 by round</h2>
+    <div id="chart-curves" class="chart"></div>
+    <div id="legend-curves" class="legend"></div>
+    <p class="hint">Round 10 is tied by construction (no acquisition left). Source: <code>stage2/learning_curves.csv</code>.</p>
+  </div>
+  <div id="stage2-cards" class="verdict-grid"></div>
+  <div class="grid-2">
+    <div class="panel"><h2>ALC-AUC summary (rounds 1–10)</h2>
+      <div id="table-stage2-alc" class="table-wrap"></div>
+      <p class="hint">Source: <code>stage2/alc_auc_summary.csv</code>.</p>
+    </div>
+    <div class="panel"><h2>Pairwise comparisons (ALC-AUC)</h2>
+      <div id="table-stage2-comparisons" class="table-wrap"></div>
+      <p class="hint">Source: <code>stage2/comparisons.csv</code>.</p>
+    </div>
+  </div>
+  <div class="panel"><h2>Per-round delta vs baselines</h2>
+    <div id="table-stage2-rounds" class="table-wrap"></div>
+    <p class="hint">Source: <code>stage2/pairwise_round_delta.csv</code> (adaptive minus baseline per round).</p>
+  </div>
+  <div class="panel"><h2>Verdicts</h2><div id="stage2-verdicts" class="kv-grid"></div></div>
+</section>
+
+<!-- ============================================================ UNCERTAINTY -->
+<section id="uncertainty" class="section">
+  <h1><span class="sec-num">3</span> Uncertainty calibration</h1>
+  <p class="lead">
+    Does predicted uncertainty track actual out-of-distribution error? Each point is one held-out
+    probe perturbation at the final round: RMS posterior SD (calibrated) vs actual RMSE against the
+    hidden oracle measurement. <span class="pill predicted sm">PREDICTED</span> uncertainty,
+    <span class="pill observed sm">OBSERVED</span> error.
+  </p>
+  <div class="toolbar">
+    <div class="seg" id="unc-lines" role="group" aria-label="Cell line"></div>
+    <label class="field">Policy
+      <select id="unc-policy"></select>
+    </label>
+  </div>
+  <div class="grid-2">
+    <div class="panel"><h2>Predicted uncertainty vs actual error</h2>
+      <div id="chart-uncertainty" class="chart"></div>
+      <div id="legend-uncertainty" class="legend"></div>
+    </div>
+    <div class="panel"><h2>Correlation &amp; coverage</h2>
+      <div id="unc-stats" class="kv-grid"></div>
+    </div>
+  </div>
+  <div class="panel"><h2>Calibration table (all policies)</h2>
+    <div id="table-unc-calibration" class="table-wrap"></div>
+    <p class="hint">Source: <code>uncertainty/uncertainty_calibration.csv</code> (primary: Spearman per-probe RMS SD vs RMSE at round 10).</p>
+  </div>
+</section>
+
+<!-- ============================================================ UNSEEN / SWAP -->
+<section id="unseen" class="section">
+  <h1><span class="sec-num">4</span> Unseen blind seeds &amp; live cell-line swap</h1>
+  <p class="lead">
+    Every freshly seeded single run is reported (no cherry-picking). Single seeds are noisy: the
+    pre-declared multi-seed run (<code>blind_seed=2026</code>, 6 replicates) is the official verdict,
+    while fresh seeds show honest run-to-run variance on data the model has never seen.
+  </p>
+  <div id="unseen-summary" class="verdict-grid"></div>
+  <div class="panel"><h2>Fresh single-seed blind runs</h2>
+    <div id="table-unseen-runs" class="table-wrap"></div>
+    <p class="hint">Source: <code>unseen_oracle/unseen_blind_seeds.csv</code>, <code>unseen_oracle/unseen_runs.json</code>.</p>
+  </div>
+  <div class="panel"><h2>K562 ↔ RPE1 live swap check</h2>
+    <div id="table-swap" class="table-wrap"></div>
+    <p class="hint">Switching the cell line produces different generative and network seeds and different screens. Source: <code>unseen_oracle/cell_line_swap.csv</code>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ ABLATIONS -->
+<section id="ablations" class="section">
+  <h1><span class="sec-num">5</span> Ablations — what drove performance</h1>
+  <p class="lead">
+    Each variant retrains the pipeline with one component removed or changed and is re-scored on the
+    same held-out perturbations. Production is shown first for reference; every ablation is reported,
+    including ones that match or beat production on a metric.
+  </p>
+  <div class="panel"><h2>Stage 1 ablations (model components)</h2>
+    <div id="table-ablation-stage1" class="table-wrap"></div>
+    <p class="hint">Source: <code>ablations/stage1_ablations.csv</code>, <code>ablations/stage1_ablations.json</code>.</p>
+  </div>
+  <div class="panel"><h2>Stage 2 ablations (acquisition policy / effect weighting / ridge alpha)</h2>
+    <div id="table-ablation-stage2" class="table-wrap"></div>
+    <p class="hint">Source: <code>ablations/stage2_ablations.csv</code>, <code>ablations/stage2_ablation_curves.csv</code>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ GENE ACTIVITY -->
+<section id="gene-activity" class="section">
+  <h1><span class="sec-num">6</span> Gene activity on the cell body</h1>
+  <p class="lead">
+    <strong>If we change this gene in the cell, what happens to the activity of every gene on the cell
+    body?</strong> Pick any perturbation to see its <span class="pill predicted sm">PREDICTED</span>
+    standardized gene activity across all genes plotted on the schematic cell body. For held-out
+    perturbations (val / calib / test — 47 of 140) the <span class="pill observed sm">OBSERVED</span>
+    activity is shown alongside.
+  </p>
+  <div class="ga-layout">
+    <aside class="panel ga-controls">
+      <h2>Perturbation</h2>
+      <label class="field">Search gene / perturbation
+        <input id="ga-search" type="search" placeholder="e.g. GENE002 or PERT_GENE002" autocomplete="off">
+      </label>
+      <label class="field">Perturbation
+        <select id="ga-select"></select>
+      </label>
+      <label class="check"><input id="ga-heldout-only" type="checkbox"> Held-out only (OBSERVED available)</label>
+      <label class="field">Colour by
+        <select id="ga-mode">
+          <option value="predicted">PREDICTED activity (all genes)</option>
+          <option value="observed">OBSERVED activity (held-out only)</option>
+          <option value="uncertainty">PREDICTED uncertainty (calibrated SD)</option>
+        </select>
+      </label>
+      <div id="ga-detail" class="ga-detail"></div>
+      <p class="hint" id="ga-download"></p>
+    </aside>
+    <div class="panel ga-view">
+      <h2>Cell body view <span class="hint-inline">schematic — not subcellular localization</span></h2>
+      <div id="cell-body" class="cell-body"></div>
+      <div id="legend-activity" class="legend"></div>
+      <p class="notice small">
+        Gene positions are schematic network-layout coordinates (inner / mid / outer shell), not real
+        subcellular localization. Activity is a standardized delta: (perturbed pseudo-bulk log1p
+        expression − control mean) / control SD. A gene is called a responder when |Δ| ≥ 0.5.
+      </p>
+    </div>
+  </div>
+  <div class="panel"><h2>Top genes for this perturbation</h2>
+    <div id="table-top-genes" class="table-wrap"></div>
+    <p class="hint">Sorted by |PREDICTED activity|. 90% CI = PREDICTED Δ ± 1.6449 × calibrated SD. OBSERVED Δ is only available for held-out perturbations.</p>
+  </div>
+  <div class="grid-2">
+    <div class="panel"><h2>Gene-body hotspots (across all 140 perturbations)</h2>
+      <div id="table-hotspots" class="table-wrap"></div>
+      <p class="hint">Top 25 ranked genes. Full table: <code>gene_activity/gene_body_hotspots.csv</code>.</p>
+    </div>
+    <div class="panel"><h2>Schematic region summary</h2>
+      <div id="table-regions" class="table-wrap"></div>
+      <p class="hint">Source: <code>gene_activity/region_summary.csv</code>.</p>
+    </div>
+  </div>
+  <div class="panel"><h2>Held-out validation per test perturbation (23)</h2>
+    <div id="table-heldout" class="table-wrap"></div>
+    <p class="hint">Source: <code>gene_activity/heldout_validation.csv</code>. Cross-checked against stored <span class="pill predicted sm">PREDICTED</span> metrics and <span class="pill observed sm">OBSERVED</span> deltas within 1e-6.</p>
+  </div>
+</section>
+
+<!-- ============================================================ CORRECTNESS -->
+<section id="correctness" class="section">
+  <h1><span class="sec-num">7</span> Correctness audit</h1>
+  <p class="lead">
+    Automated integrity checks covering zero data leakage, split disjointness, calibration fitting on
+    the calibration split only, baseline re-computation, checkpoint hashes, gene-activity
+    cross-checks and output schema. Each check records its evidence.
+  </p>
+  <div id="correctness-summary" class="badge-row"></div>
+  <div class="panel"><h2>Audit checks</h2>
+    <div id="table-audit" class="table-wrap"></div>
+    <p class="hint">Source: <code>correctness_check/audit_checks.csv</code>, <code>correctness_check/correctness_check.json</code>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ DOWNLOADS -->
+<section id="downloads" class="section">
+  <h1><span class="sec-num">8</span> Downloads — raw outputs</h1>
+  <p class="lead">
+    Every file in the <code>outputs/</code> bundle is available for download (reports, JSON, CSV,
+    Parquet, per-perturbation gene-activity CSVs).
+  </p>
+  <div id="downloads-list" class="downloads"></div>
+  <p class="hint">Human-readable reports: <a href="/outputs-files/REPORT.md">REPORT.md</a> · <a href="/outputs-files/README.md">outputs/README.md</a> · <a href="/outputs-files/summary.json">summary.json</a></p>
+</section>
+</main>
+
+<footer class="footer">
+  <span>VirtualCell3D — outputs results site. Dataset is the deterministic synthetic fixture unless stated otherwise; blind oracle screens are parameterized synthetic screens.</span>
+  <span id="footer-generated"></span>
+</footer>
+
+<script src="data/site_data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

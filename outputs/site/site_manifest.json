@@ -1,0 +1,16 @@
+{
+  "site_dir": "C:\\Users\\CCC\\Desktop\\project\\VirtualCell3D\\outputs\\site",
+  "index": "C:\\Users\\CCC\\Desktop\\project\\VirtualCell3D\\outputs\\site\\index.html",
+  "generated_at": "2026-12-18T17:16:53+00:00",
+  "schema": "vcell-outputs-site-v1",
+  "overall_pass": true,
+  "n_files": 5,
+  "bytes": 1079902,
+  "counts": {
+    "genes": 192,
+    "perturbations": 140,
+    "gene_activity_rows": 140,
+    "audit_checks": 37,
+    "unseen_runs": 8
+  }
+}

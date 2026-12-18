@@ -1,0 +1,6 @@
+outs:
+- md5: 00000000000000000000000000000000.dir
+  size: 0
+  hash: md5
+  path: ../artifacts/datasets
+  desc: "Derived Parquet tables + layout binary. Regenerate with: python -m virtualcell_ml.cli pipeline --seed 13"

@@ -1,0 +1,11 @@
+[tool.uv.workspace]
+members = ["services/ml", "services/api"]
+
+[tool.pytest.ini_options]
+testpaths = ["services/ml/tests", "services/api/tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

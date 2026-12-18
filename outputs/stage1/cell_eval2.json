@@ -1,0 +1,343 @@
+{
+  "engine": {
+    "name": "cell-eval2",
+    "version": "0.22.0",
+    "config_version": "v2",
+    "input_type": "counts",
+    "de_backend": "scanpy",
+    "target_gene_map": "perturbation_id -> target_symbol",
+    "metrics": [
+      "expr_mae",
+      "pds_l1",
+      "pds_l2",
+      "pds_cosine",
+      "de_wilcoxon_overlap",
+      "de_wilcoxon_precision",
+      "delta_mae",
+      "delta_pearson"
+    ],
+    "common_seed": 20261218
+  },
+  "protocol": {
+    "split": "test",
+    "n_eval_perturbations": 23,
+    "n_real_control_cells": 96,
+    "prediction_to_counts": "control_mean + predicted_std_delta * control_sd -> clip>=0 -> expm1 -> normalize; Gamma-Poisson counts with screen-matched library/dispersion; common random numbers across models",
+    "noise_model": {
+      "lib_mean": 6000.0,
+      "lib_log_sigma": 0.22,
+      "dispersion": 0.18
+    }
+  },
+  "models": [
+    "ensemble-v1",
+    "baseline_mean",
+    "baseline_ridge",
+    "baseline_knn"
+  ],
+  "headline_model": "ensemble-v1",
+  "aggregate": {
+    "ensemble-v1": {
+      "de_wilcoxon_overlap": 0.7478260869565218,
+      "de_wilcoxon_precision": 0.8913043478260869,
+      "delta_mae": 0.12300130254390869,
+      "delta_pearson": 0.3958545510847353,
+      "expr_mae": 0.12300130254390869,
+      "pds_cosine": 0.7272727272727273,
+      "pds_l1": 0.683794466403162,
+      "pds_l2": 0.7193675889328064
+    },
+    "baseline_mean": {
+      "de_wilcoxon_overlap": 0.0,
+      "de_wilcoxon_precision": 0.0,
+      "delta_mae": 0.12888901735225836,
+      "delta_pearson": 0.16724991490694532,
+      "expr_mae": 0.12888901735225836,
+      "pds_cosine": 0.5731225296442688,
+      "pds_l1": 0.5335968379446641,
+      "pds_l2": 0.5454545454545454
+    },
+    "baseline_ridge": {
+      "de_wilcoxon_overlap": 0.0,
+      "de_wilcoxon_precision": 0.0,
+      "delta_mae": 0.12911628812383355,
+      "delta_pearson": 0.17965228622368826,
+      "expr_mae": 0.12911628812383355,
+      "pds_cosine": 0.6027667984189723,
+      "pds_l1": 0.5909090909090908,
+      "pds_l2": 0.5968379446640316
+    },
+    "baseline_knn": {
+      "de_wilcoxon_overlap": 0.010869565217391304,
+      "de_wilcoxon_precision": 0.018115942028985504,
+      "delta_mae": 0.1432988686933758,
+      "delta_pearson": 0.16558149553279147,
+      "expr_mae": 0.1432988686933758,
+      "pds_cosine": 0.6185770750988142,
+      "pds_l1": 0.5573122529644269,
+      "pds_l2": 0.5928853754940712
+    }
+  },
+  "comparisons": [
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_mean",
+      "metric": "pds_l1",
+      "headline_mean": 0.683794466403162,
+      "baseline_mean": 0.5335968379446641,
+      "delta": 0.15019762845849802,
+      "ci_low": 0.0691699604743083,
+      "ci_high": 0.23325098814229245,
+      "higher_is_better": true,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    },
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_mean",
+      "metric": "de_wilcoxon_overlap",
+      "headline_mean": 0.7478260869565218,
+      "baseline_mean": 0.0,
+      "delta": 0.7478260869565218,
+      "ci_low": 0.6042934782608697,
+      "ci_high": 0.8804347826086957,
+      "higher_is_better": true,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    },
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_mean",
+      "metric": "expr_mae",
+      "headline_mean": 0.1230013025439087,
+      "baseline_mean": 0.1288890173522583,
+      "delta": -0.005887714808349663,
+      "ci_low": -0.008270239361178147,
+      "ci_high": -0.0037635656483927193,
+      "higher_is_better": false,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    },
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_mean",
+      "metric": "pds_l2",
+      "headline_mean": 0.7193675889328063,
+      "baseline_mean": 0.5454545454545453,
+      "delta": 0.17391304347826084,
+      "ci_low": 0.10474308300395258,
+      "ci_high": 0.26482213438735175,
+      "higher_is_better": true,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    },
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_mean",
+      "metric": "pds_cosine",
+      "headline_mean": 0.7272727272727273,
+      "baseline_mean": 0.5731225296442688,
+      "delta": 0.1541501976284585,
+      "ci_low": 0.06916996047430832,
+      "ci_high": 0.24901185770750986,
+      "higher_is_better": true,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    },
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_ridge",
+      "metric": "pds_l1",
+      "headline_mean": 0.683794466403162,
+      "baseline_mean": 0.5909090909090908,
+      "delta": 0.09288537549407117,
+      "ci_low": 0.017786561264822122,
+      "ci_high": 0.1758893280632411,
+      "higher_is_better": true,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    },
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_ridge",
+      "metric": "de_wilcoxon_overlap",
+      "headline_mean": 0.7478260869565218,
+      "baseline_mean": 0.0,
+      "delta": 0.7478260869565218,
+      "ci_low": 0.6042934782608697,
+      "ci_high": 0.8804347826086957,
+      "higher_is_better": true,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    },
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_ridge",
+      "metric": "expr_mae",
+      "headline_mean": 0.1230013025439087,
+      "baseline_mean": 0.12911628812383355,
+      "delta": -0.006114985579924867,
+      "ci_low": -0.008619822495495205,
+      "ci_high": -0.003882834659519593,
+      "higher_is_better": false,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    },
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_ridge",
+      "metric": "pds_l2",
+      "headline_mean": 0.7193675889328063,
+      "baseline_mean": 0.5968379446640316,
+      "delta": 0.1225296442687747,
+      "ci_low": 0.05533596837944663,
+      "ci_high": 0.19960474308300394,
+      "higher_is_better": true,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    },
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_ridge",
+      "metric": "pds_cosine",
+      "headline_mean": 0.7272727272727273,
+      "baseline_mean": 0.6027667984189723,
+      "delta": 0.12450592885375494,
+      "ci_low": 0.04743083003952569,
+      "ci_high": 0.20355731225296442,
+      "higher_is_better": true,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    },
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_knn",
+      "metric": "pds_l1",
+      "headline_mean": 0.683794466403162,
+      "baseline_mean": 0.5573122529644268,
+      "delta": 0.12648221343873522,
+      "ci_low": 0.017786561264822132,
+      "ci_high": 0.23517786561264822,
+      "higher_is_better": true,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    },
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_knn",
+      "metric": "de_wilcoxon_overlap",
+      "headline_mean": 0.7478260869565218,
+      "baseline_mean": 0.010869565217391304,
+      "delta": 0.7369565217391304,
+      "ci_low": 0.5847826086956521,
+      "ci_high": 0.8696739130434782,
+      "higher_is_better": true,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    },
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_knn",
+      "metric": "expr_mae",
+      "headline_mean": 0.1230013025439087,
+      "baseline_mean": 0.1432988686933758,
+      "delta": -0.020297566149467115,
+      "ci_low": -0.025273544108011935,
+      "ci_high": -0.015701355198794974,
+      "higher_is_better": false,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    },
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_knn",
+      "metric": "pds_l2",
+      "headline_mean": 0.7193675889328063,
+      "baseline_mean": 0.592885375494071,
+      "delta": 0.12648221343873517,
+      "ci_low": 0.04150197628458497,
+      "ci_high": 0.21941699604743076,
+      "higher_is_better": true,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    },
+    {
+      "headline": "ensemble-v1",
+      "baseline": "baseline_knn",
+      "metric": "pds_cosine",
+      "headline_mean": 0.7272727272727273,
+      "baseline_mean": 0.6185770750988141,
+      "delta": 0.10869565217391307,
+      "ci_low": 0.025691699604743098,
+      "ci_high": 0.191699604743083,
+      "higher_is_better": true,
+      "improved_with_95ci": true,
+      "strictly_better_mean": true
+    }
+  ],
+  "verdict": {
+    "engine": "cell-eval2",
+    "split": "test",
+    "metrics": [
+      "expr_mae",
+      "pds_l1",
+      "pds_l2",
+      "pds_cosine",
+      "de_wilcoxon_overlap",
+      "de_wilcoxon_precision",
+      "delta_mae",
+      "delta_pearson"
+    ],
+    "headline": {
+      "pds_l1": 0.683794466403162,
+      "de_wilcoxon_overlap": 0.7478260869565218,
+      "expr_mae": 0.12300130254390869
+    },
+    "baseline_mean": {
+      "pds_l1": 0.5335968379446641,
+      "de_wilcoxon_overlap": 0.0,
+      "expr_mae": 0.12888901735225836
+    },
+    "baseline_ridge": {
+      "pds_l1": 0.5909090909090908,
+      "de_wilcoxon_overlap": 0.0,
+      "expr_mae": 0.12911628812383355
+    },
+    "checks": {
+      "pds_strictly_beats_mean": true,
+      "pds_beats_ridge": true,
+      "des_beats_ridge": true,
+      "mae_beats_ridge": true,
+      "mae_beats_mean": true,
+      "des_beats_mean": true
+    },
+    "stage1_pass": true,
+    "failed_checks": [],
+    "pass": true
+  },
+  "perturbations": [
+    "PERT_GENE002",
+    "PERT_GENE006",
+    "PERT_GENE017",
+    "PERT_GENE019",
+    "PERT_GENE025",
+    "PERT_GENE029",
+    "PERT_GENE038",
+    "PERT_GENE041",
+    "PERT_GENE046",
+    "PERT_GENE071",
+    "PERT_GENE075",
+    "PERT_GENE078",
+    "PERT_GENE091",
+    "PERT_GENE100",
+    "PERT_GENE109",
+    "PERT_GENE118",
+    "PERT_GENE132",
+    "PERT_GENE157",
+    "PERT_GENE174",
+    "PERT_GENE178",
+    "PERT_GENE179",
+    "PERT_GENE183",
+    "PERT_GENE190"
+  ]
+}

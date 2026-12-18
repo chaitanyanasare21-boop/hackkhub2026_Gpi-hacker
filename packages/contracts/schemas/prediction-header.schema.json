@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://virtualcell3d.local/schemas/prediction-header.schema.json",
+  "title": "PredictionHeader",
+  "type": "object",
+  "required": [
+    "header_version", "provenance", "dataset_version", "perturbation_id", "target_gene_id",
+    "target_symbol", "split", "is_held_out", "n_genes", "gene_index_hash", "vectors",
+    "payload_bytes", "mode_availability", "target_predicted_delta", "predicted_effect_norm",
+    "n_responders", "baseline_note"
+  ],
+  "properties": {
+    "header_version": { "const": 1 },
+    "provenance": { "$ref": "provenance.schema.json" },
+    "dataset_version": { "type": "string" },
+    "perturbation_id": { "type": "string" },
+    "target_gene_id": { "type": "integer", "minimum": 0 },
+    "target_symbol": { "type": "string" },
+    "split": { "enum": ["train", "val", "calib", "test"] },
+    "is_held_out": { "type": "boolean" },
+    "n_genes": { "type": "integer", "minimum": 1 },
+    "gene_index_hash": { "type": "string" },
+    "vectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "label", "dtype", "length", "offset", "description"],
+        "properties": {
+          "name": { "type": "string" },
+          "label": { "enum": ["PREDICTED", "OBSERVED", "BASELINE"] },
+          "dtype": { "const": "float32" },
+          "length": { "type": "integer", "minimum": 1 },
+          "offset": { "type": "integer", "minimum": 0 },
+          "components": { "type": "integer", "minimum": 1 },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "payload_bytes": { "type": "integer", "minimum": 0 },
+    "mode_availability": {
+      "type": "object",
+      "required": ["predicted", "observed", "difference", "uncertainty"],
+      "properties": {
+        "predicted": { "type": "boolean" },
+        "observed": { "type": "boolean" },
+        "difference": { "type": "boolean" },
+        "uncertainty": { "type": "boolean" }
+      }
+    },
+    "target_predicted_delta": { "type": "number" },
+    "target_observed_delta": { "type": ["number", "null"] },
+    "predicted_effect_norm": { "type": "number" },
+    "n_responders": { "type": "integer", "minimum": 0 },
+    "baseline_note": { "type": "string" }
+  }
+}
