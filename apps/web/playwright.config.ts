@@ -24,7 +24,9 @@ export default defineConfig({
     ? undefined
     : {
         // Requires the API (uvicorn) to be running on :8000 with fixture artifacts.
-        command: "pnpm exec vite preview --port 4173 --strictPort",
+        // Bind IPv4 loopback explicitly: on Linux runners "localhost" resolves to ::1 first,
+        // which never answers the 127.0.0.1 health check below.
+        command: "pnpm exec vite preview --host 127.0.0.1 --port 4173 --strictPort",
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,
