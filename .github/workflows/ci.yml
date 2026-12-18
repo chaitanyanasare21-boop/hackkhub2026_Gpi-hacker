@@ -35,8 +35,8 @@ jobs:
         with:
           version: "0.5.x"
           enable-cache: true
-      - name: Install uv workspace
-        run: uv sync --all-packages
+      - name: Install uv workspace (incl. dev extras: pytest, hypothesis)
+        run: uv sync --all-packages --all-extras --locked
       - name: Build fixture .h5ad (smoke)
         run: uv run python -m virtualcell_ml.cli build-fixture --seed 13
       - name: pytest (ML unit/property/regression + API contract/endpoint/ACL)
